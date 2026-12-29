@@ -2,48 +2,46 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23B55267%22/><path d=%22M30 58h40l-4 14H34l-4-14zm4-6h32a16 16 0 0 0-32 0z%22 fill=%22%23fff%22/></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <meta name="theme-color" content="#B55267" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ne Pişirsem?" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23B55267%22/><path d=%22M26 54h48l-6 20H32l-6-20zm5-7h38a19 19 0 0 0-38 0z%22 fill=%22%23FDF7F4%22/></svg>">
   <title>Ne Pişirsem? — Ev Mutfağı Rehberi</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; }
     .font-editorial { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tap { transition: transform 120ms ease, opacity 120ms ease; }
+    .tap:active { transform: scale(0.97); }
     .recipe-card {
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
     }
-    .recipe-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 32px -14px rgba(100, 56, 62, 0.16);
+    @media (hover: hover) {
+      .recipe-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -14px rgba(100, 56, 62, 0.16); }
+      .recipe-card:hover .recipe-img { transform: scale(1.04); }
     }
-    .recipe-card:hover .recipe-img { transform: scale(1.04); }
     .recipe-img { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
     .fade-in { animation: fadeIn 180ms ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .modal-backdrop { backdrop-filter: blur(6px); }
     .step-done { opacity: 0.48; text-decoration: line-through; }
-
-    /* Cooking Large-Text Mode */
-    .cook-large .step-text { font-size: 1.125rem; line-height: 1.75; }
-    .cook-large .ing-text { font-size: 1rem; }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
     /* Subtle Radio Equalizer Bars */
     .eq-bar { width: 3px; border-radius: 99px; background: currentColor; animation: eqPulse 0.9s ease-in-out infinite; }
     .eq-bar:nth-child(2) { animation-delay: 0.2s; }
     .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes eqPulse {
-      0%, 100% { height: 5px; }
-      50% { height: 14px; }
-    }
+    @keyframes eqPulse { 0%, 100% { height: 5px; } 50% { height: 14px; } }
   </style>
-  
-  <style>
+    <style>
     :root {
       --background: #FDF7F4;
       --content: #F5EAE6;
@@ -61,78 +59,67 @@
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[var(--primary)]/20 pb-20">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[var(--primary)]/20 pb-24 md:pb-12">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
+  <!-- Whisper-Thin Sticky Top Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/94 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
       <!-- Brand -->
-      <button type="button" data-nav="aksam" class="flex items-center gap-2.5 shrink-0 text-left cursor-pointer">
-        <span class="w-9 h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-sm">
+      <button type="button" data-nav="aksam" class="flex items-center gap-2.5 shrink-0 text-left cursor-pointer tap">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-xs">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 11h18"/><path d="M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/><path d="M12 4V2"/>
+            <path d="M4 11h16"/><path d="M6 11v4.5a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V11"/><path d="M8 11a4 4 0 0 1 8 0"/><path d="M12 5V3"/>
           </svg>
         </span>
         <span class="leading-none">
-          <span class="font-editorial text-lg font-bold tracking-tight block">Ne Pişirsem?</span>
+          <span class="font-editorial text-base sm:text-lg font-bold tracking-tight block">Ne Pişirsem?</span>
           <span class="text-xs text-[var(--muted-foreground)] hidden lg:block mt-0.5">Sıcak ev mutfağı asistanı</span>
         </span>
       </button>
 
-      <!-- Desktop Tabs -->
+      <!-- Desktop Centered Navigation Tabs -->
       <nav class="hidden md:flex items-center p-1 rounded-full border border-[var(--border)] bg-[var(--card)] shadow-xs" aria-label="Ana menü">
-        <button type="button" data-nav="aksam" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">Akşam Yemeği</button>
-        <button type="button" data-nav="kahvalti" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">Kahvaltı Öner</button>
-        <button type="button" data-nav="plan" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">Haftalık Plan</button>
-        <button type="button" data-nav="dolabim" class="nav-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+        <button type="button" data-nav="aksam" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer tap">Akşam Yemeği</button>
+        <button type="button" data-nav="kahvalti" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer tap">Kahvaltı Öner</button>
+        <button type="button" data-nav="plan" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer tap">Haftalık Plan</button>
+        <button type="button" data-nav="dolabim" class="nav-pill inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer tap">
           <span>Dolabım</span>
           <span id="nav-pantry-badge-desktop" class="px-1.5 py-0.5 rounded-full text-xs font-bold leading-none bg-[var(--content)] text-[var(--foreground)]">0</span>
         </button>
       </nav>
 
-      <!-- Right Controls: Radio + Shopping -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Right Actions: Radio + Shopping -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="btn-radio-toggle" type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] transition cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] transition cursor-pointer tap"
           aria-label="Mutfak Radyosu">
           <span id="radio-header-icon" class="flex items-center gap-0.5 h-3.5">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
-            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
           </span>
           <span class="hidden sm:inline">Radyo</span>
         </button>
 
         <button id="btn-shopping" type="button"
-          class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] transition cursor-pointer"
+          class="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] transition cursor-pointer tap"
           aria-label="Alışveriş Listesi">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span class="hidden sm:inline">Liste</span>
           <span id="shopping-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Navigation Tabs -->
-    <div class="md:hidden border-t border-[var(--border)] px-3 py-2 bg-[var(--background)]">
-      <div class="grid grid-cols-4 gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)]">
-        <button type="button" data-nav="aksam" class="nav-pill py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Akşam</button>
-        <button type="button" data-nav="kahvalti" class="nav-pill py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Kahvaltı</button>
-        <button type="button" data-nav="plan" class="nav-pill py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Plan</button>
-        <button type="button" data-nav="dolabim" class="nav-pill py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Dolabım</button>
-      </div>
-    </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
 
     <!-- ==================== TAB 1: AKŞAM YEMEĞİ ==================== -->
     <section id="view-aksam" class="space-y-6 fade-in">
       <div id="dinner-hero" class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 shadow-sm space-y-5"></div>
 
-      <!-- Search + Lifestyle Quick Filters -->
+      <!-- Priority Ingredient Banner (shown only when user starred items) -->
+      <div id="priority-strip" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--content)]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+
+      <!-- Clean Search & Filters -->
       <div class="space-y-3">
         <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1 min-w-0">
@@ -140,86 +127,90 @@
             <input id="dinner-search" type="search" placeholder="Yemek, salata veya malzeme ara..."
               class="w-full pl-10 pr-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30" />
           </div>
-
           <div class="flex items-center gap-2 shrink-0">
             <select id="time-filter" aria-label="Yapılış süresi"
               class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] focus:outline-none cursor-pointer">
               <option value="999">Tüm süreler</option>
-              <option value="20">20 dk ve altı</option>
-              <option value="30">30 dk ve altı</option>
-              <option value="45">45 dk ve altı</option>
+              <option value="20">20 dk altı</option>
+              <option value="30">30 dk altı</option>
+              <option value="45">45 dk altı</option>
             </select>
             <select id="sort-select" aria-label="Sıralama"
               class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] focus:outline-none cursor-pointer">
               <option value="match">En Uygun</option>
               <option value="missing">En Az Eksik</option>
               <option value="time">En Hızlı</option>
-              <option value="name">Alfabetik</option>
+              <option value="name">A–Z</option>
             </select>
+            <button type="button" data-open-add-recipe
+              class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] transition cursor-pointer whitespace-nowrap tap"
+              title="Kendi tarifini ekle">
+              <span>+</span>
+              <span class="hidden sm:inline">Tarif Ekle</span>
+            </button>
           </div>
         </div>
 
-        <!-- Lifestyle Filter Pills -->
+        <!-- Quick Filter Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-quick="ready" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">Sadece Hazırlar</button>
-          <button type="button" data-quick="ekonomik" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">Ekonomik</button>
-          <button type="button" data-quick="cocuk" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">Çocuk Dostu</button>
-          <button type="button" data-quick="misafir" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">Misafirlik</button>
-          <button type="button" data-quick="not-recent" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">Bu Hafta Yapılmayan</button>
+          <button type="button" data-quick="ready" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer tap">Hazırlar</button>
+          <button type="button" data-quick="ekonomik" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer tap">Ekonomik</button>
+          <button type="button" data-quick="cocuk" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer tap">Çocuk Dostu</button>
+          <button type="button" data-quick="misafir" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer tap">Misafirlik</button>
+          <button type="button" data-quick="not-recent" class="quick-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer tap">Yeni Alternatifler</button>
         </div>
 
         <!-- Category Tabs -->
-        <div id="dinner-category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="dinner-category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible pb-1"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
           <span id="dinner-summary" class="font-medium"></span>
-          <button type="button" data-nav="dolabim" class="font-semibold text-[var(--primary)] hover:underline cursor-pointer">
-            Dolabım & Ev Kişi Sayısı →
-          </button>
+          <button type="button" data-nav="dolabim" class="font-semibold text-[var(--primary)] hover:underline cursor-pointer">Dolabımı düzenle →</button>
         </div>
       </div>
 
-      <div id="dinner-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <!-- Spacious, Breathing Editorial Card Grid -->
+      <div id="dinner-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
 
       <div id="dinner-empty" class="hidden rounded-3xl border border-dashed border-[var(--border)] bg-[var(--card)] p-12 text-center space-y-3">
         <h3 class="font-editorial text-lg font-bold">Bu filtreye uygun yemek bulunamadı</h3>
-        <p class="text-sm text-[var(--muted-foreground)]">Hızlı etiketleri veya süreyi temizleyerek tekrar deneyebilirsiniz.</p>
+        <p class="text-sm text-[var(--muted-foreground)]">Filtreleri temizleyebilir veya yeni bir ev tarifi ekleyebilirsiniz.</p>
         <button id="btn-reset-dinner" type="button"
-          class="px-5 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          class="px-5 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer tap">
           Filtreleri Sıfırla
         </button>
       </div>
     </section>
 
     <!-- ==================== TAB 2: KAHVALTI ÖNER ==================== -->
-    <section id="view-kahvalti" class="hidden space-y-7 fade-in">
+    <section id="view-kahvalti" class="hidden space-y-6 fade-in">
       <div id="breakfast-hero" class="rounded-3xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-sm"></div>
       <div class="flex flex-wrap items-center justify-between gap-3 px-1">
         <div>
-          <h2 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight">Kahvaltılık Tarifler</h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Evdeki malzemelere göre sıralandı; eksikler ve porsiyonlar otomatik hesaplanır.</p>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight">Kahvaltılıklar</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Evdeki malzemelere göre sıralandı</p>
         </div>
-        <button type="button" data-nav="dolabim" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">Dolabımı güncelle →</button>
+        <button type="button" data-open-add-recipe class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">+ Kahvaltılık tarif ekle</button>
       </div>
-      <div id="breakfast-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="breakfast-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
     </section>
 
     <!-- ==================== TAB 3: HAFTALIK PLAN ==================== -->
     <section id="view-plan" class="hidden space-y-6 fade-in">
       <div class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="space-y-1.5">
+        <div class="space-y-1">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Pazartesi – Pazar</div>
-          <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight">Haftalık Yemek Planı</h1>
-          <p class="text-sm text-[var(--muted-foreground)]">Her gün “Bugün ne pişirsem?” stresine son. Tüm haftanın eksik malzemelerini tek tıkla alışveriş listesine aktarabilirsiniz.</p>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight">Haftalık Plan</h1>
+          <p class="text-sm text-[var(--muted-foreground)]">Haftanın tüm eksik malzemelerini tek seferde alışveriş listesine aktarın.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btn-regen-week" type="button"
-            class="px-4 py-2.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer">
+            class="px-4 py-2.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer tap">
             Haftayı Yenile
           </button>
           <button id="btn-week-to-shop" type="button"
-            class="px-4 py-2.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-            Tüm Haftanın Eksiklerini Ekle
+            class="px-4 py-2.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer tap">
+            Eksikleri Listeye Ekle
           </button>
         </div>
       </div>
@@ -232,38 +223,36 @@
       <div class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 shadow-sm space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div class="space-y-1.5">
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight">Dolabım & Ev Ayarları</h1>
-            <p class="text-sm text-[var(--muted-foreground)]">Evdeki malzemeleri ve aile kişi sayısını bir kez belirleyin; tüm öneriler ve ölçüler otomatik ayarlanır.</p>
-            <div id="pantry-live-stats" class="text-xs font-semibold pt-1" style="color: var(--success);"></div>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight">Dolabım</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">Evdeki malzemeleri seçin; <strong>★</strong> ile bozulmadan bitirmek istediklerinizi öne çıkarın.</p>
+            <div id="pantry-live-stats" class="text-xs font-semibold pt-0.5" style="color: var(--success);"></div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <!-- Household Default Servings -->
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
               <span class="text-[var(--muted-foreground)]">Evimiz:</span>
               <button type="button" data-default-serv="-1" class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] font-bold hover:bg-[var(--content)] cursor-pointer">−</button>
               <span id="default-serv-label" class="min-w-[3.2rem] text-center">4 kişi</span>
               <button type="button" data-default-serv="1" class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] font-bold hover:bg-[var(--content)] cursor-pointer">+</button>
             </div>
-
             <button id="btn-preset-basic" type="button"
-              class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer">
-              Temel Mutfağı Seç
+              class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer tap">
+              Temel Mutfak
             </button>
             <button id="btn-clear-pantry" type="button"
-              class="px-3.5 py-2 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer">
+              class="px-3.5 py-2 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer tap">
               Temizle
             </button>
-            <button type="button" data-nav="aksam"
-              class="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-              Önerilere Git →
+            <button type="button" data-open-add-recipe
+              class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer tap">
+              + Tarif Ekle
             </button>
           </div>
         </div>
 
         <div class="relative max-w-md">
           <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="pantry-search" type="search" placeholder="Malzeme ara... (ör. domates, patlıcan, yoğurt)"
+          <input id="pantry-search" type="search" placeholder="Malzeme ara..."
             class="w-full pl-10 pr-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30" />
         </div>
       </div>
@@ -271,18 +260,41 @@
       <div id="pantry-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <footer class="pt-10 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-      Ne Pişirsem? · 62 Türk & Dünya Ev Yemeği Tarifi · Planınız, notlarınız ve listeniz tarayıcınızda güvenle saklanır.
+    <footer class="pt-10 pb-4 text-center text-xs text-[var(--muted-foreground)]">
+      Ne Pişirsem? · <span id="footer-total-count">62</span> Türk &amp; Dünya Ev Yemeği Tarifi · Tüm veriler cihazınızda saklanır.
     </footer>
   </main>
 
-  <!-- Floating Mini Kitchen Radio Panel -->
-  <div id="radio-panel" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[340px] z-40 hidden fade-in">
+  <!-- Native Mobile Bottom Tab Bar (Thumb Zone) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--card)]/96 backdrop-blur-md safe-bottom" aria-label="Alt menü">
+    <div class="grid grid-cols-4 h-16 px-2 items-center">
+      <button type="button" data-nav="aksam" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition cursor-pointer tap">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11h18"/><path d="M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5"/><path d="M8 11a4 4 0 0 1 8 0"/></svg>
+        <span class="text-xs font-semibold">Akşam</span>
+      </button>
+      <button type="button" data-nav="kahvalti" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition cursor-pointer tap">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="text-xs font-semibold">Kahvaltı</span>
+      </button>
+      <button type="button" data-nav="plan" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition cursor-pointer tap">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span class="text-xs font-semibold">Plan</span>
+      </button>
+      <button type="button" data-nav="dolabim" class="bnav-btn relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition cursor-pointer tap">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 10h16M8 6h2M8 14h2"/></svg>
+        <span class="text-xs font-semibold">Dolabım</span>
+        <span id="nav-pantry-badge-mobile" class="absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold leading-none flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating Mini Kitchen Radio Panel (sits cleanly above mobile bottom bar) -->
+  <div id="radio-panel" class="fixed bottom-[76px] md:bottom-5 left-3 right-3 sm:left-auto sm:right-5 sm:w-[340px] z-40 hidden fade-in">
     <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <button id="btn-radio-play" type="button"
-            class="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 hover:opacity-90 transition cursor-pointer"
+            class="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 hover:opacity-90 transition cursor-pointer tap"
             aria-label="Oynat / Duraklat">
             <svg id="radio-play-svg" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </button>
@@ -293,9 +305,7 @@
         </div>
         <button id="btn-radio-close" type="button" class="w-7 h-7 rounded-full border border-[var(--border)] flex items-center justify-center text-xs hover:bg-[var(--content)] cursor-pointer" aria-label="Radyoyu gizle">✕</button>
       </div>
-
       <div id="radio-stations" class="flex flex-wrap gap-1.5"></div>
-
       <div class="flex items-center gap-2 pt-1">
         <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <input id="radio-volume" type="range" min="0" max="1" step="0.05" value="0.7" class="flex-1 accent-[var(--primary)] cursor-pointer" aria-label="Ses seviyesi" />
@@ -307,7 +317,42 @@
   <!-- Recipe Detail Modal -->
   <div id="recipe-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-5">
     <div class="absolute inset-0 bg-black/55 modal-backdrop" data-close="recipe-modal"></div>
-    <div id="recipe-modal-card" class="relative w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-4xl bg-[var(--card)] sm:rounded-3xl border border-[var(--border)] shadow-2xl overflow-y-auto fade-in"></div>
+    <div id="recipe-modal-card" class="relative w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-4xl bg-[var(--card)] sm:rounded-3xl border border-[var(--border)] shadow-2xl overflow-y-auto no-scrollbar fade-in"></div>
+  </div>
+
+  <!-- Focused Step-by-Step Cook Mode Overlay -->
+  <div id="cook-mode" role="dialog" aria-modal="true" class="fixed inset-0 z-[55] hidden bg-[var(--background)] flex-col"></div>
+
+  <!-- Custom Recipe Modal (Kendi Tarifimi Ekle) -->
+  <div id="add-recipe-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-black/55 modal-backdrop" data-close="add-recipe-modal"></div>
+    <div id="add-recipe-card" class="relative w-full h-full sm:h-auto sm:max-h-[88vh] sm:max-w-xl bg-[var(--card)] sm:rounded-3xl border border-[var(--border)] shadow-2xl overflow-y-auto no-scrollbar fade-in p-5 sm:p-7 space-y-5"></div>
+  </div>
+
+  <!-- First-Time Welcome Onboarding Modal -->
+  <div id="welcome-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/55 modal-backdrop"></div>
+    <div class="relative w-full max-w-sm bg-[var(--card)] rounded-3xl border border-[var(--border)] shadow-2xl p-6 space-y-5 text-center fade-in">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-sm">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11h16"/><path d="M6 11v4.5a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V11"/><path d="M8 11a4 4 0 0 1 8 0"/><path d="M12 5V3"/></svg>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="font-editorial text-2xl font-bold">Hoş Geldiniz!</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">Önerileri ve porsiyon ölçülerini size göre ayarlayalım.</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Evde kaç kişisiniz?</div>
+        <div class="flex items-center justify-center gap-4">
+          <button type="button" data-default-serv="-1" class="w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--card)] text-lg font-bold hover:bg-[var(--content)] cursor-pointer tap">−</button>
+          <span id="welcome-serv-label" class="font-editorial text-2xl font-bold min-w-[5rem]">4 kişi</span>
+          <button type="button" data-default-serv="1" class="w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--card)] text-lg font-bold hover:bg-[var(--content)] cursor-pointer tap">+</button>
+        </div>
+      </div>
+      <button id="btn-welcome-start" type="button"
+        class="w-full py-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer tap">
+        Mutfakta Başlayalım →
+      </button>
+    </div>
   </div>
 
   <!-- Shopping List Drawer -->
@@ -317,25 +362,25 @@
       <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
         <div>
           <h2 class="font-editorial text-lg font-bold">Alışveriş Listesi</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Eksiklerinizi tek tıkla WhatsApp’tan gönderin</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Tek tıkla WhatsApp’tan gönderin</p>
         </div>
         <button type="button" data-close="shopping-drawer" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--content)] cursor-pointer" aria-label="Kapat">✕</button>
       </div>
       <div id="shopping-list-body" class="flex-1 overflow-y-auto p-5 space-y-2.5"></div>
-      <div class="p-4 border-t border-[var(--border)] space-y-2 bg-[var(--card)]">
+      <div class="p-4 border-t border-[var(--border)] space-y-2 bg-[var(--card)] safe-bottom">
         <button id="btn-wa-shopping" type="button"
-          class="w-full py-2.5 px-3 rounded-full text-white text-xs font-semibold hover:opacity-90 transition cursor-pointer flex items-center justify-center gap-2"
+          class="w-full py-2.5 px-3 rounded-full text-white text-xs font-semibold hover:opacity-90 transition cursor-pointer flex items-center justify-center gap-2 tap"
           style="background: #25D366;">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1a16.5 16.5 0 0 1-5.8-3.7 7.1 7.1 0 0 1-1.6-2.9c-.2-.6 0-1.3.4-1.7l.6-.6c.2-.2.5-.2.7 0l1.2 1.8c.1.2.1.5 0 .7l-.5.6c-.1.2-.1.4 0 .6a9 9 0 0 0 3.7 3.1c.2.1.4.1.6 0l.7-.8c.2-.2.5-.2.7 0l1.7 1c.3.2.4.5.2.9Z"/></svg>
           <span>WhatsApp’tan Gönder</span>
         </button>
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-copy-shopping" type="button"
-            class="py-2 px-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
-            Listeyi Kopyala
+            class="py-2 px-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer tap">
+            Kopyala
           </button>
           <button id="btn-clear-shopping" type="button"
-            class="py-2 px-3 rounded-full border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] transition cursor-pointer">
+            class="py-2 px-3 rounded-full border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] transition cursor-pointer tap">
             Temizle
           </button>
         </div>
@@ -344,7 +389,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
+  <div id="toast" class="fixed top-18 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="toast-msg" class="px-4 py-2.5 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs sm:text-sm font-medium shadow-xl whitespace-nowrap"></div>
   </div>
 
@@ -4974,14 +5019,14 @@ const DINNER_CATEGORIES = [
 ];
 
     const ING_MAP = Object.fromEntries(INGREDIENTS.map(i => [i.id, i]));
-    const STORE_KEY = "ne_pisirsem_v4";
+    const STORE_KEY = "ne_pisirsem_v5";
 
     const SUBSTITUTIONS = {
       yogurt: "Süt + birkaç damla limon suyu veya ayran",
       suzme_yogurt: "Normal yoğurdu tülbentte kısa süre süzebilirsiniz",
       nar_eksisi: "Limon suyu + az üzüm pekmezi",
       tereyagi: "Zeytinyağı veya sıvı yağ",
-      zeytinyagi: "Ayçiçek/sıvı yağ (soğuk yemeklerde lezzet farkı olur)",
+      zeytinyagi: "Sıvı yağ (zeytinyağlılarda lezzet farkı olur)",
       galeta_unu: "Ufalanmış bayat ekmek içi veya ince yulaf",
       limon: "Az miktarda sirke veya nar ekşisi",
       biber_salcasi: "Domates salçası + pul biber",
@@ -4993,7 +5038,9 @@ const DINNER_CATEGORIES = [
       maydanoz: "Dereotu veya taze nane",
       kuru_nane: "İnce kıyılmış taze nane",
       taze_sogan: "İnce doğranmış kuru soğan",
-      vanilin: "Birkaç damla limon kabuğu rendesi"
+      vanilin: "Birkaç damla limon kabuğu rendesi",
+      krema: "Yarım çay bardağı süt + 1 kaşık tereyağı",
+      labne: "Süzülmüş tuzsuz beyaz peynir + az süt"
     };
 
     const RADIO_STATIONS = [
@@ -5012,28 +5059,34 @@ const DINNER_CATEGORIES = [
     function loadState() {
       const defaultPantry = ["sogan", "sarimsak", "domates_salcasi", "zeytinyagi", "sivi_yag", "tereyagi", "tuz", "karabiber", "pul_biber", "kuru_nane", "domates", "yesil_biber", "yumurta"];
       try {
-        const raw = localStorage.getItem(STORE_KEY);
+        const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem("ne_pisirsem_v4");
         if (raw) {
           const p = JSON.parse(raw);
           return {
             pantry: new Set(Array.isArray(p.pantry) ? p.pantry : defaultPantry),
+            priority: new Set(Array.isArray(p.priority) ? p.priority : []),
             favorites: new Set(Array.isArray(p.favorites) ? p.favorites : []),
             shopping: Array.isArray(p.shopping) ? p.shopping : [],
             notes: p.notes && typeof p.notes === "object" ? p.notes : {},
-            history: p.history && typeof p.history === "object" ? p.history : {}, // recipeId -> iso timestamp
+            history: p.history && typeof p.history === "object" ? p.history : {},
             weeklyPlan: Array.isArray(p.weeklyPlan) && p.weeklyPlan.length === 7 ? p.weeklyPlan : [],
-            defaultServings: Number.isInteger(p.defaultServings) ? p.defaultServings : 4
+            customRecipes: Array.isArray(p.customRecipes) ? p.customRecipes : [],
+            defaultServings: Number.isInteger(p.defaultServings) ? p.defaultServings : 4,
+            onboarded: Boolean(p.onboarded)
           };
         }
       } catch (e) {}
       return {
         pantry: new Set(defaultPantry),
+        priority: new Set(),
         favorites: new Set(),
         shopping: [],
         notes: {},
         history: {},
         weeklyPlan: [],
-        defaultServings: 4
+        customRecipes: [],
+        defaultServings: 4,
+        onboarded: false
       };
     }
 
@@ -5041,15 +5094,16 @@ const DINNER_CATEGORIES = [
     const ui = {
       activeTab: "aksam",
       category: "Tümü",
-      quickFilter: null, // null | "ready" | "ekonomik" | "cocuk" | "misafir" | "not-recent"
+      quickFilter: null,
       search: "",
       pantrySearch: "",
       maxTime: 999,
       sort: "match",
       activeRecipeId: null,
       servings: state.defaultServings,
-      cookLarge: false,
       checkedSteps: new Set(),
+      cookStepIdx: 0,
+      cookWakeLock: null,
       menuSeed: 0,
       breakfastSeed: 0,
       timerSec: 0,
@@ -5057,19 +5111,31 @@ const DINNER_CATEGORIES = [
       timerHandle: null,
       radioOpen: false,
       radioPlaying: false,
-      radioStationId: "melodi"
+      radioStationId: "melodi",
+      addSelectedIngs: new Set()
     };
+
+    function allRecipes() {
+      return [...state.customRecipes, ...RECIPES];
+    }
+
+    function findRecipe(id) {
+      return allRecipes().find(r => r.id === id);
+    }
 
     function saveState() {
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify({
           pantry: [...state.pantry],
+          priority: [...state.priority],
           favorites: [...state.favorites],
           shopping: state.shopping,
           notes: state.notes,
           history: state.history,
           weeklyPlan: state.weeklyPlan,
-          defaultServings: state.defaultServings
+          customRecipes: state.customRecipes,
+          defaultServings: state.defaultServings,
+          onboarded: state.onboarded
         }));
       } catch (e) {}
     }
@@ -5081,8 +5147,18 @@ const DINNER_CATEGORIES = [
     }
 
     function ingIcon(id) { return (ING_MAP[id] && ING_MAP[id].icon) ? ING_MAP[id].icon : "•"; }
-    function getImgSrc(id) {
-      return (EMBEDDED_IMAGES && EMBEDDED_IMAGES[id]) ? EMBEDDED_IMAGES[id] : `images/${id}.jpg`;
+
+    function customPlaceholderImg() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7ECE7"/><stop offset="100%" stop-color="#EDDCD5"/></linearGradient></defs><rect width="480" height="360" fill="url(#bg)"/><circle cx="240" cy="160" r="76" fill="#B55267" opacity="0.11"/><circle cx="240" cy="160" r="52" fill="#B55267" opacity="0.14"/><path d="M206 164h68l-7 24h-54l-7-24zm7-9h54a27 27 0 0 0-54 0z" fill="#B55267"/><circle cx="240" cy="123" r="4.5" fill="#B55267"/></svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+
+    function getImgSrc(rOrId) {
+      const id = typeof rOrId === "string" ? rOrId : rOrId.id;
+      if (EMBEDDED_IMAGES && EMBEDDED_IMAGES[id]) return EMBEDDED_IMAGES[id];
+      const rec = typeof rOrId === "object" ? rOrId : findRecipe(id);
+      if (rec && rec.isCustom) return customPlaceholderImg(rec.name);
+      return `images/${id}.jpg`;
     }
 
     function isCookedRecently(recipeId) {
@@ -5111,28 +5187,33 @@ const DINNER_CATEGORIES = [
     }
 
     function evaluateRecipe(r) {
-      const required = r.ingredients.filter(i => !i.optional);
-      const optional = r.ingredients.filter(i => i.optional);
+      const required = (r.ingredients || []).filter(i => !i.optional);
+      const optional = (r.ingredients || []).filter(i => i.optional);
       const haveReq = required.filter(i => state.pantry.has(i.id));
       const missingReq = required.filter(i => !state.pantry.has(i.id));
       const missingOpt = optional.filter(i => !state.pantry.has(i.id));
       const totalReq = required.length;
       const pct = totalReq > 0 ? Math.round((haveReq.length / totalReq) * 100) : 100;
+      const priorityHits = [...state.priority].filter(pid => required.some(i => i.id === pid)).length;
       return {
         recipe: r,
-        totalTime: r.prepTime + r.cookTime,
+        totalTime: (r.prepTime || 0) + (r.cookTime || 0),
         totalReq,
         haveCount: haveReq.length,
         missingReq,
         missingOpt,
         missingCount: missingReq.length,
         pct,
+        priorityHits,
         isReady: missingReq.length === 0
       };
     }
 
     function sortEvaluated(list, mode = "match") {
       return [...list].sort((a, b) => {
+        if (state.priority.size > 0 && b.priorityHits !== a.priorityHits) {
+          return b.priorityHits - a.priorityHits;
+        }
         if (mode === "match") {
           if (b.pct !== a.pct) return b.pct - a.pct;
           if (a.missingCount !== b.missingCount) return a.missingCount - b.missingCount;
@@ -5152,19 +5233,20 @@ const DINNER_CATEGORIES = [
 
     function getDinnerList() {
       const q = trNorm(ui.search);
-      let list = RECIPES.filter(r => r.meal !== "kahvalti").map(evaluateRecipe);
+      let list = allRecipes().filter(r => r.meal !== "kahvalti").map(evaluateRecipe);
       if (ui.quickFilter === "ready") list = list.filter(e => e.isReady);
       else if (ui.quickFilter === "not-recent") list = list.filter(e => !isCookedRecently(e.recipe.id));
       else if (ui.quickFilter) list = list.filter(e => (e.recipe.tags || []).includes(ui.quickFilter));
 
       if (ui.category === "Favoriler") list = list.filter(e => state.favorites.has(e.recipe.id));
       else if (ui.category === "Dünya Mutfağı") list = list.filter(e => e.recipe.origin === "dunya");
+      else if (ui.category === "Benim Tariflerim") list = list.filter(e => e.recipe.isCustom);
       else if (ui.category !== "Tümü") list = list.filter(e => e.recipe.category === ui.category);
 
       if (ui.maxTime < 999) list = list.filter(e => e.totalTime <= ui.maxTime);
       if (q) {
         list = list.filter(e => {
-          const hay = trNorm(e.recipe.name + " " + e.recipe.category + " " + e.recipe.description + " " + e.recipe.ingredients.map(i => (ING_MAP[i.id]?.name || "")).join(" "));
+          const hay = trNorm(e.recipe.name + " " + e.recipe.category + " " + (e.recipe.description || "") + " " + e.recipe.ingredients.map(i => (ING_MAP[i.id]?.name || "")).join(" "));
           return hay.includes(q);
         });
       }
@@ -5172,18 +5254,16 @@ const DINNER_CATEGORIES = [
     }
 
     function getBreakfastList() {
-      return sortEvaluated(RECIPES.filter(r => r.meal === "kahvalti" || r.meal === "both").map(evaluateRecipe), "match");
+      return sortEvaluated(allRecipes().filter(r => r.meal === "kahvalti" || r.meal === "both").map(evaluateRecipe), "match");
     }
 
     let currentDinnerMenu = [];
     function computeDinnerMenu() {
-      const avoid = (arr) => {
-        const fresh = arr.filter(e => !isCookedRecently(e.recipe.id));
-        return fresh.length ? fresh : arr;
-      };
-      const soups = avoid(sortEvaluated(RECIPES.filter(r => r.category === "Çorba").map(evaluateRecipe), "match"));
-      const mains = avoid(sortEvaluated(RECIPES.filter(r => r.category === "Ana Yemek" || r.category === "Zeytinyağlı").map(evaluateRecipe), "match"));
-      const sides = avoid(sortEvaluated(RECIPES.filter(r => r.category === "Salatalar" || r.category === "Pilav & Makarna").map(evaluateRecipe), "match"));
+      const avoid = (arr) => { const f = arr.filter(e => !isCookedRecently(e.recipe.id)); return f.length ? f : arr; };
+      const all = allRecipes();
+      const soups = avoid(sortEvaluated(all.filter(r => r.category === "Çorba").map(evaluateRecipe), "match"));
+      const mains = avoid(sortEvaluated(all.filter(r => r.category === "Ana Yemek" || r.category === "Zeytinyağlı").map(evaluateRecipe), "match"));
+      const sides = avoid(sortEvaluated(all.filter(r => r.category === "Salatalar" || r.category === "Pilav & Makarna").map(evaluateRecipe), "match"));
       currentDinnerMenu = [
         { role: "Çorba", ev: soups[ui.menuSeed % soups.length] },
         { role: "Ana Yemek", ev: mains[ui.menuSeed % mains.length] },
@@ -5193,32 +5273,31 @@ const DINNER_CATEGORIES = [
     }
 
     function ensureWeeklyPlan(forceRegen = false) {
-      if (!forceRegen && state.weeklyPlan.length === 7) return;
+      if (!forceRegen && state.weeklyPlan.length === 7 && state.weeklyPlan.every(id => Boolean(findRecipe(id)))) return;
       const pool = sortEvaluated(
-        RECIPES.filter(r => ["Ana Yemek", "Zeytinyağlı", "Börek & Hamur İşi"].includes(r.category)).map(evaluateRecipe),
+        allRecipes().filter(r => ["Ana Yemek", "Zeytinyağlı", "Börek & Hamur İşi"].includes(r.category)).map(evaluateRecipe),
         "match"
       ).filter(e => !isCookedRecently(e.recipe.id));
-      const fallbackPool = sortEvaluated(RECIPES.filter(r => r.meal !== "kahvalti").map(evaluateRecipe), "match");
-      const source = pool.length >= 7 ? pool : fallbackPool;
-      // Pick 7 distinct dishes, shuffled lightly among top candidates
-      const topSlice = source.slice(0, Math.min(18, source.length));
-      for (let i = topSlice.length - 1; i > 0; i--) {
+      const fallback = sortEvaluated(allRecipes().filter(r => r.meal !== "kahvalti").map(evaluateRecipe), "match");
+      const source = pool.length >= 7 ? pool : fallback;
+      const top = source.slice(0, Math.min(18, source.length));
+      for (let i = top.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [topSlice[i], topSlice[j]] = [topSlice[j], topSlice[i]];
+        [top[i], top[j]] = [top[j], top[i]];
       }
-      state.weeklyPlan = topSlice.slice(0, 7).map(e => e.recipe.id);
+      state.weeklyPlan = top.slice(0, 7).map(e => e.recipe.id);
       saveState();
     }
 
     function swapDayMeal(dayIdx) {
       const used = new Set(state.weeklyPlan);
-      const candidates = RECIPES.filter(r => ["Ana Yemek", "Zeytinyağlı", "Börek & Hamur İşi", "Pilav & Makarna"].includes(r.category) && !used.has(r.id));
+      const candidates = allRecipes().filter(r => ["Ana Yemek", "Zeytinyağlı", "Börek & Hamur İşi", "Pilav & Makarna"].includes(r.category) && !used.has(r.id));
       if (!candidates.length) return;
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
       state.weeklyPlan[dayIdx] = pick.id;
       saveState();
       renderWeeklyPlan();
-      showToast(`${DAYS_TR[dayIdx]}: ${pick.name} olarak güncellendi`);
+      showToast(`${DAYS_TR[dayIdx]}: ${pick.name}`);
     }
 
     let toastTimer = null;
@@ -5227,7 +5306,7 @@ const DINNER_CATEGORIES = [
       document.getElementById("toast-msg").textContent = msg;
       el.style.opacity = "1";
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.opacity = "0"; }, 2300);
+      toastTimer = setTimeout(() => { el.style.opacity = "0"; }, 2200);
     }
 
     function addToShopping(ingId, recipeName, qtyText = "") {
@@ -5250,24 +5329,33 @@ const DINNER_CATEGORIES = [
     }
 
     function addAllMissingToShopping(recipeId, servings) {
-      const r = RECIPES.find(x => x.id === recipeId);
+      const r = findRecipe(recipeId);
       if (!r) return;
       const ev = evaluateRecipe(r);
-      const factor = servings / r.servings;
+      const factor = servings / (r.servings || 4);
       let added = 0;
       ev.missingReq.forEach(item => {
-        const qty = `${formatQty(item.amount, factor)} ${item.unit}`.trim();
+        const qty = `${formatQty(item.amount || 1, factor)} ${item.unit || ""}`.trim();
         if (addToShopping(item.id, r.name, qty)) added++;
       });
-      showToast(added > 0 ? `${added} eksik malzeme listeye eklendi` : "Eksik malzemeler zaten listenizde");
+      showToast(added > 0 ? `${added} eksik listeye eklendi` : "Eksikler zaten listenizde");
     }
 
     function togglePantryItem(ingId) {
-      if (state.pantry.has(ingId)) state.pantry.delete(ingId);
+      if (state.pantry.has(ingId)) { state.pantry.delete(ingId); state.priority.delete(ingId); }
       else state.pantry.add(ingId);
       saveState();
       renderAll();
       if (ui.activeRecipeId) renderRecipeModal(ui.activeRecipeId, false);
+    }
+
+    function togglePriorityItem(ingId, ev) {
+      if (ev) ev.stopPropagation();
+      if (!state.pantry.has(ingId)) state.pantry.add(ingId);
+      if (state.priority.has(ingId)) { state.priority.delete(ingId); showToast(`${ING_MAP[ingId]?.name} öncelikten çıkarıldı`); }
+      else { state.priority.add(ingId); showToast(`${ING_MAP[ingId]?.name} öne çıkarıldı`); }
+      saveState();
+      renderAll();
     }
 
     function toggleFavorite(recipeId, ev) {
@@ -5279,7 +5367,7 @@ const DINNER_CATEGORIES = [
       if (ui.activeRecipeId === recipeId) renderRecipeModal(recipeId, false);
     }
 
-    // ---------- Kitchen Timer ----------
+    // ---------- Kitchen Timer + Web Audio Chime ----------
     function playChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -5299,16 +5387,12 @@ const DINNER_CATEGORIES = [
     }
 
     function formatTimer(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
     }
 
     function updateTimerDOM() {
-      const disp = document.getElementById("timer-display");
-      const btn = document.getElementById("btn-timer-start");
-      if (disp) disp.textContent = formatTimer(ui.timerSec);
-      if (btn) btn.textContent = ui.timerRunning ? "Duraklat" : "Başlat";
+      document.querySelectorAll(".js-timer-display").forEach(el => { el.textContent = formatTimer(ui.timerSec); });
+      document.querySelectorAll(".js-timer-toggle").forEach(el => { el.textContent = ui.timerRunning ? "Duraklat" : "Başlat"; });
     }
 
     function stopTimer() {
@@ -5325,20 +5409,109 @@ const DINNER_CATEGORIES = [
       ui.timerHandle = setInterval(() => {
         ui.timerSec--;
         if (ui.timerSec <= 0) {
-          ui.timerSec = 0;
-          stopTimer();
-          playChime();
+          ui.timerSec = 0; stopTimer(); playChime();
           showToast("Süre doldu! Yemeğinizi kontrol edin");
         }
         updateTimerDOM();
       }, 1000);
     }
 
-    // ---------- Radio ----------
+    // ---------- Focused Cook Mode + Screen Wake Lock ----------
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          ui.cookWakeLock = await navigator.wakeLock.request("screen");
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (ui.cookWakeLock) { ui.cookWakeLock.release(); ui.cookWakeLock = null; }
+      } catch (e) {}
+    }
+
+    function openCookMode(recipeId) {
+      const r = findRecipe(recipeId);
+      if (!r || !r.steps || !r.steps.length) return;
+      ui.activeRecipeId = recipeId;
+      ui.cookStepIdx = 0;
+      const el = document.getElementById("cook-mode");
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      requestWakeLock().then(() => renderCookMode());
+      renderCookMode();
+    }
+
+    function closeCookMode() {
+      releaseWakeLock();
+      const el = document.getElementById("cook-mode");
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+      if (document.getElementById("recipe-modal").classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function renderCookMode() {
+      const r = findRecipe(ui.activeRecipeId);
+      if (!r) return;
+      const total = r.steps.length;
+      const idx = Math.max(0, Math.min(total - 1, ui.cookStepIdx));
+      ui.cookStepIdx = idx;
+      const pct = Math.round(((idx + 1) / total) * 100);
+      const isLast = idx === total - 1;
+
+      document.getElementById("cook-mode").innerHTML = `
+        <div class="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-[var(--border)] bg-[var(--card)] shrink-0">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Pişirme Modu ${ui.cookWakeLock ? "· Ekran açık" : ""}</div>
+            <div class="font-editorial text-base font-bold truncate">${r.name}</div>
+          </div>
+          <button type="button" id="btn-close-cook" class="px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer tap">Çıkış</button>
+        </div>
+
+        <div class="h-1.5 bg-[var(--content)] shrink-0">
+          <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center items-center px-6 sm:px-10 py-8 text-center overflow-y-auto">
+          <div class="max-w-2xl space-y-6 w-full">
+            <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-[var(--primary)]/12 text-[var(--primary)] text-xs font-bold uppercase tracking-wider">
+              Adım ${idx + 1} / ${total}
+            </div>
+            <p class="font-editorial text-xl sm:text-3xl leading-relaxed text-[var(--foreground)]">${r.steps[idx]}</p>
+
+            <!-- Integrated Countertop Timer -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 shadow-xs">
+              <span class="js-timer-display font-mono text-base font-bold tabular-nums">${formatTimer(ui.timerSec)}</span>
+              <button type="button" data-timer-add="60" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">+1 dk</button>
+              <button type="button" data-timer-add="300" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">+5 dk</button>
+              <button type="button" class="js-timer-toggle px-3.5 py-1 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">${ui.timerRunning ? "Duraklat" : "Başlat"}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-6 py-4 border-t border-[var(--border)] bg-[var(--card)] grid grid-cols-2 gap-3 safe-bottom shrink-0">
+          <button type="button" id="btn-cook-prev" ${idx === 0 ? "disabled" : ""}
+            class="py-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] text-sm font-bold disabled:opacity-40 cursor-pointer tap">
+            ← Önceki
+          </button>
+          <button type="button" id="btn-cook-next"
+            class="py-4 rounded-2xl text-sm font-bold text-[var(--primary-foreground)] cursor-pointer tap"
+            style="background: ${isLast ? 'var(--success)' : 'var(--primary)'};">
+            ${isLast ? "Tamamladım! ✓" : "Sonraki Adım →"}
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------- Radio Engine (Offline Melody + 6 Verified MP3 CORS=* Streams) ----------
     const radioAudio = document.getElementById("radio-audio");
-    let ambientCtx = null;
-    let ambientTimer = null;
-    let ambientMaster = null;
+    let ambientCtx = null, ambientTimer = null, ambientMaster = null;
 
     function stopAmbient() {
       if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
@@ -5354,10 +5527,10 @@ const DINNER_CATEGORIES = [
       ambientMaster.gain.value = parseFloat(document.getElementById("radio-volume").value || "0.7") * 0.14;
       ambientMaster.connect(ambientCtx.destination);
       const chords = [
-        [261.63, 329.63, 392.00, 493.88], // Cmaj7
-        [220.00, 261.63, 329.63, 392.00], // Am7
-        [174.61, 220.00, 261.63, 329.63], // Fmaj7
-        [196.00, 246.94, 293.66, 392.00]  // G6
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 392.00]
       ];
       let step = 0;
       const playChord = () => {
@@ -5367,14 +5540,12 @@ const DINNER_CATEGORIES = [
         notes.forEach((freq, idx) => {
           const osc = ambientCtx.createOscillator();
           const g = ambientCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
+          osc.type = "sine"; osc.frequency.value = freq;
           g.gain.setValueAtTime(0.0001, now + idx * 0.08);
           g.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.08 + 0.6);
           g.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
           osc.connect(g); g.connect(ambientMaster);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + 4.0);
+          osc.start(now + idx * 0.08); osc.stop(now + 4.0);
         });
         step++;
       };
@@ -5387,8 +5558,7 @@ const DINNER_CATEGORIES = [
       if (ui.radioStationId === "melodi") return;
       ui.radioPlaying = false;
       const st = RADIO_STATIONS.find(s => s.id === ui.radioStationId);
-      const statusEl = document.getElementById("radio-status");
-      statusEl.innerHTML = st && st.web
+      document.getElementById("radio-status").innerHTML = st && st.web
         ? `Yayın kısıtlandı · <a href="${st.web}" target="_blank" rel="noopener" class="underline font-semibold" style="color:var(--primary)">Yeni sekmede aç</a>`
         : "Yayın açılamadı · Huzurlu Melodi deneyin";
       renderRadioUI();
@@ -5406,18 +5576,14 @@ const DINNER_CATEGORIES = [
       document.getElementById("radio-station-name").textContent = st.name;
       document.getElementById("radio-stations").innerHTML = RADIO_STATIONS.map(s => {
         const active = s.id === ui.radioStationId;
-        return `<button type="button" data-station="${s.id}" class="px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+        return `<button type="button" data-station="${s.id}" class="px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer tap ${
           active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--content)]'
-        }">${s.builtin ? "🎵 " : ""}${s.name}</button>`;
+        }">${s.name}</button>`;
       }).join("");
-
-      const playSvg = document.getElementById("radio-play-svg");
-      playSvg.innerHTML = ui.radioPlaying
+      document.getElementById("radio-play-svg").innerHTML = ui.radioPlaying
         ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
         : '<path d="M8 5v14l11-7z"/>';
-
-      const hdrIcon = document.getElementById("radio-header-icon");
-      hdrIcon.innerHTML = ui.radioPlaying
+      document.getElementById("radio-header-icon").innerHTML = ui.radioPlaying
         ? '<span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>'
         : '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>';
       document.getElementById("btn-radio-toggle").style.color = ui.radioPlaying ? "var(--primary)" : "";
@@ -5427,29 +5593,18 @@ const DINNER_CATEGORIES = [
       ui.radioStationId = stationId;
       const st = RADIO_STATIONS.find(s => s.id === stationId);
       if (!st) return;
-      radioAudio.pause();
-      stopAmbient();
-
+      radioAudio.pause(); stopAmbient();
       if (st.builtin) {
-        if (startAmbient()) {
-          ui.radioPlaying = true;
-          document.getElementById("radio-status").textContent = "Sakin mutfak melodisi çalıyor";
-        } else {
-          ui.radioPlaying = false;
-          document.getElementById("radio-status").textContent = "Tarayıcı ses oynatmayı desteklemiyor";
-        }
-        renderRadioUI();
-        return;
+        if (startAmbient()) { ui.radioPlaying = true; document.getElementById("radio-status").textContent = "Sakin mutfak melodisi çalıyor"; }
+        else { ui.radioPlaying = false; document.getElementById("radio-status").textContent = "Tarayıcı ses oynatmayı desteklemiyor"; }
+        renderRadioUI(); return;
       }
-
       document.getElementById("radio-status").textContent = "Bağlanıyor...";
       radioAudio.src = st.url;
       radioAudio.volume = parseFloat(document.getElementById("radio-volume").value || "0.7");
       radioAudio.load();
       radioAudio.play().then(() => {
-        ui.radioPlaying = true;
-        document.getElementById("radio-status").textContent = `${st.desc} · Canlı`;
-        renderRadioUI();
+        ui.radioPlaying = true; document.getElementById("radio-status").textContent = `${st.desc} · Canlı`; renderRadioUI();
       }).catch(() => {
         ui.radioPlaying = false;
         document.getElementById("radio-status").innerHTML = st.web
@@ -5461,15 +5616,8 @@ const DINNER_CATEGORIES = [
     }
 
     function toggleRadioPlay() {
-      if (ui.radioPlaying) {
-        radioAudio.pause();
-        stopAmbient();
-        ui.radioPlaying = false;
-        document.getElementById("radio-status").textContent = "Duraklatıldı";
-        renderRadioUI();
-      } else {
-        playRadioStation(ui.radioStationId);
-      }
+      if (ui.radioPlaying) { radioAudio.pause(); stopAmbient(); ui.radioPlaying = false; document.getElementById("radio-status").textContent = "Duraklatıldı"; renderRadioUI(); }
+      else { playRadioStation(ui.radioStationId); }
     }
 
     // ---------- Views ----------
@@ -5483,58 +5631,69 @@ const DINNER_CATEGORIES = [
         btn.style.background = active ? "var(--primary)" : "transparent";
         btn.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
       });
+      document.querySelectorAll(".bnav-btn").forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.style.color = active ? "var(--primary)" : "var(--muted-foreground)";
+        btn.style.background = active ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent";
+      });
       if (tab === "plan") renderWeeklyPlan();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // Ultra-Clean 4-Beat Editorial Card
     function buildRecipeCard(ev) {
       const r = ev.recipe;
       const isFav = state.favorites.has(r.id);
       const recent = isCookedRecently(r.id);
       const badge = ev.isReady
         ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm" style="background: var(--success); color: #fff;">Hazır</span>`
-        : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#362624] shadow-sm">${ev.missingCount} eksik · %${ev.pct}</span>`;
+        : ev.priorityHits > 0
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm">★ Öncelikli</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#362624] shadow-sm">${ev.missingCount} eksik</span>`;
 
-      const tagChip = (r.tags || []).slice(0, 2).map(t =>
-        `<span class="px-2 py-0.5 rounded-full text-xs bg-[var(--content)] text-[var(--muted-foreground)] font-medium">${TAG_LABELS[t] || t}</span>`
-      ).join("");
-
-      const missingRow = ev.isReady
-        ? `<div class="text-xs font-medium flex items-center gap-1.5 pt-2.5 border-t border-[var(--border)]" style="color: var(--success);">
-             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-             <span>Eksik malzeme yok</span>
-           </div>`
-        : `<div class="text-xs text-[var(--muted-foreground)] pt-2.5 border-t border-[var(--border)] leading-relaxed">
-             <span class="font-semibold" style="color: var(--warning);">Eksik:</span>
-             ${ev.missingReq.slice(0, 3).map(m => ING_MAP[m.id]?.name).join(", ")}${ev.missingReq.length > 3 ? ` +${ev.missingReq.length - 3}` : ""}
-           </div>`;
+      const missingLine = ev.isReady
+        ? `<div class="text-xs font-semibold flex items-center gap-1" style="color: var(--success);">✓ Tüm malzemeler hazır</div>`
+        : `<div class="text-xs text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--warning);">Eksik:</span> ${ev.missingReq.slice(0, 3).map(m => ING_MAP[m.id]?.name).join(", ")}${ev.missingReq.length > 3 ? ` +${ev.missingReq.length - 3}` : ""}</div>`;
 
       return `
         <article data-open-recipe="${r.id}"
-          class="recipe-card cursor-pointer group rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+          class="recipe-card tap cursor-pointer group rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
           <div class="relative aspect-[4/3] overflow-hidden bg-[var(--content)]">
-            <img src="${getImgSrc(r.id)}" alt="${r.name}" loading="lazy" class="recipe-img w-full h-full object-cover" />
-            <div class="absolute top-3 left-3 flex items-center gap-1.5">
-              ${badge}
-              ${recent ? `<span class="px-2 py-1 rounded-full text-xs font-semibold bg-black/65 text-white">Yeni yapıldı</span>` : ""}
-            </div>
+            <img src="${getImgSrc(r)}" alt="${r.name}" loading="lazy" class="recipe-img w-full h-full object-cover" />
+            <div class="absolute top-3 left-3">${badge}</div>
             <button type="button" data-fav="${r.id}" aria-label="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}"
-              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/92 hover:bg-white text-[#362624] flex items-center justify-center shadow-sm transition cursor-pointer">
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/92 hover:bg-white text-[#362624] flex items-center justify-center shadow-sm transition cursor-pointer tap">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? '#B55267' : 'none'}" stroke="${isFav ? '#B55267' : 'currentColor'}" stroke-width="2">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
               </svg>
             </button>
           </div>
-          <div class="p-4 sm:p-5 flex-1 flex flex-col gap-2">
-            <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
-              <span>${r.category}</span><span>·</span><span>${ev.totalTime} dk</span><span>·</span><span>${state.defaultServings} kişi</span>
-            </div>
+          <div class="p-4 flex-1 flex flex-col gap-1.5">
             <h3 class="font-editorial text-lg font-bold leading-snug group-hover:text-[var(--primary)] transition">${r.name}</h3>
-            <p class="text-xs text-[var(--muted-foreground)] line-clamp-2 leading-relaxed">${r.description}</p>
-            ${tagChip ? `<div class="flex flex-wrap gap-1 pt-0.5">${tagChip}</div>` : ""}
-            <div class="mt-auto pt-1">${missingRow}</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-medium">
+              ${ev.totalTime} dk · ${state.defaultServings} kişi${r.isCustom ? " · Benim tarifim" : r.origin === "dunya" ? " · Dünya" : ""}${recent ? " · Yeni yapıldı" : ""}
+            </div>
+            <div class="mt-auto pt-2 border-t border-[var(--border)]/70">${missingLine}</div>
           </div>
         </article>
+      `;
+    }
+
+    function renderPriorityStrip() {
+      const strip = document.getElementById("priority-strip");
+      if (!state.priority.size) { strip.classList.add("hidden"); return; }
+      strip.classList.remove("hidden");
+      strip.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-[var(--primary)] mr-1">Önce bitirilecek:</span>
+          ${[...state.priority].map(id => `
+            <button type="button" data-priority-ing="${id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium cursor-pointer hover:opacity-80">
+              <span>${ingIcon(id)} ${ING_MAP[id]?.name}</span>
+              <span class="text-[var(--muted-foreground)]">✕</span>
+            </button>
+          `).join("")}
+        </div>
+        <span class="text-[var(--muted-foreground)]">Bu malzemeli tarifler en üstte</span>
       `;
     }
 
@@ -5542,47 +5701,40 @@ const DINNER_CATEGORIES = [
       const menu = computeDinnerMenu();
       const missingIds = new Set();
       menu.forEach(item => item.ev.missingReq.forEach(m => missingIds.add(m.id)));
-      const readyDinnerCount = RECIPES.filter(r => r.meal !== "kahvalti").map(evaluateRecipe).filter(e => e.isReady).length;
+      const readyCount = allRecipes().filter(r => r.meal !== "kahvalti").map(evaluateRecipe).filter(e => e.isReady).length;
 
       document.getElementById("dinner-hero").innerHTML = `
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-1">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Akşam Yemeği Menüsü · Evimiz ${state.defaultServings} Kişilik</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Akşam Yemeği · ${state.defaultServings} Kişilik</div>
             <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight">Bu Akşam Ne Pişirsek?</h1>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Dolabınızdaki ${state.pantry.size} malzemeye göre seçilen 3'lü sofra · <strong>${readyDinnerCount} tarif</strong> eksiksiz hazır.</p>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Dolabınızdaki ${state.pantry.size} malzemeye göre seçildi · <strong>${readyCount} tarif</strong> hazır</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button id="btn-shuffle-menu" type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer">
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] transition cursor-pointer tap">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
               <span>Yeni Menü</span>
             </button>
             ${missingIds.size > 0 ? `
               <button id="btn-add-menu-missing" type="button"
-                class="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-                Menü Eksiklerini Ekle (${missingIds.size})
+                class="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer tap">
+                Eksikleri Ekle (${missingIds.size})
               </button>
-            ` : `
-              <span class="px-3.5 py-2 rounded-full text-xs font-semibold" style="background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success);">
-                Menünün tamamı evde hazır
-              </span>
-            `}
+            ` : `<span class="px-3.5 py-2 rounded-full text-xs font-semibold" style="background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success);">Menü hazır ✓</span>`}
           </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           ${menu.map(({ role, ev }) => {
             const r = ev.recipe;
             return `
               <button type="button" data-open-recipe="${r.id}"
-                class="group text-left flex items-center gap-3.5 p-2.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/50 transition cursor-pointer">
-                <img src="${getImgSrc(r.id)}" alt="${r.name}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
-                <div class="min-w-0 space-y-1">
+                class="group tap text-left flex items-center gap-3 p-2.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/50 transition cursor-pointer">
+                <img src="${getImgSrc(r)}" alt="${r.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0 space-y-0.5">
                   <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">${role}</div>
                   <div class="font-editorial text-sm sm:text-base font-bold truncate group-hover:text-[var(--primary)] transition">${r.name}</div>
-                  <div class="flex items-center gap-2 text-xs">
-                    <span class="text-[var(--muted-foreground)]">${ev.totalTime} dk</span><span>·</span>
-                    <span class="font-semibold" style="color: ${ev.isReady ? 'var(--success)' : 'var(--warning)'};">${ev.isReady ? 'Hazır' : `${ev.missingCount} eksik`}</span>
-                  </div>
+                  <div class="text-xs font-medium" style="color: ${ev.isReady ? 'var(--success)' : 'var(--warning)'};">${ev.totalTime} dk · ${ev.isReady ? 'Hazır' : `${ev.missingCount} eksik`}</div>
                 </div>
               </button>
             `;
@@ -5593,6 +5745,7 @@ const DINNER_CATEGORIES = [
 
     function renderDinnerView() {
       renderDinnerHero();
+      renderPriorityStrip();
 
       document.querySelectorAll(".quick-pill").forEach(btn => {
         const active = ui.quickFilter === btn.dataset.quick;
@@ -5601,23 +5754,25 @@ const DINNER_CATEGORIES = [
         btn.style.borderColor = active ? "var(--primary)" : "";
       });
 
+      const cats = [...DINNER_CATEGORIES];
+      if (state.customRecipes.length > 0) cats.splice(1, 0, { id: "Benim Tariflerim", label: `Benim Tariflerim (${state.customRecipes.length})` });
       const favCount = state.favorites.size;
-      document.getElementById("dinner-category-tabs").innerHTML = DINNER_CATEGORIES.map(cat => {
+
+      document.getElementById("dinner-category-tabs").innerHTML = cats.map(cat => {
         const active = ui.category === cat.id;
         const label = cat.id === "Favoriler" ? `Favoriler${favCount ? ` (${favCount})` : ""}` : cat.label;
         return `
           <button type="button" data-cat="${cat.id}"
-            class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
-              active
-                ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]'
-                : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+            class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer tap ${
+              active ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
             }">${label}</button>
         `;
       }).join("");
 
       const list = getDinnerList();
       const readyCount = list.filter(e => e.isReady).length;
-      document.getElementById("dinner-summary").textContent = `${list.length} tarif · ${readyCount} tanesi eksiksiz hazır`;
+      document.getElementById("dinner-summary").textContent = `${list.length} tarif · ${readyCount} hazır`;
+      document.getElementById("footer-total-count").textContent = allRecipes().length;
 
       const grid = document.getElementById("dinner-grid");
       const empty = document.getElementById("dinner-empty");
@@ -5634,31 +5789,30 @@ const DINNER_CATEGORIES = [
 
       document.getElementById("breakfast-hero").innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-[1.05fr_1fr] items-stretch">
-          <div class="h-56 md:h-auto min-h-[250px] relative overflow-hidden bg-[var(--content)]">
-            <img src="${getImgSrc(r.id)}" alt="${r.name}" class="w-full h-full object-cover" />
+          <div class="h-52 md:h-auto min-h-[240px] relative overflow-hidden bg-[var(--content)]">
+            <img src="${getImgSrc(r)}" alt="${r.name}" class="w-full h-full object-cover" />
           </div>
           <div class="p-6 sm:p-8 flex flex-col justify-center gap-4">
             <div class="space-y-1.5">
               <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Günün Kahvaltı Önerisi · ${readyCount} hazır</div>
               <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight">${r.name}</h1>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${r.description}</p>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${r.description || ""}</p>
             </div>
             <div class="flex flex-wrap gap-2 text-xs">
               <span class="px-3 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${pick.totalTime} dk</span>
               <span class="px-3 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${state.defaultServings} kişi</span>
               <span class="px-3 py-1 rounded-full font-semibold" style="background: color-mix(in srgb, ${pick.isReady ? 'var(--success)' : 'var(--warning)'} 15%, transparent); color: ${pick.isReady ? 'var(--success)' : 'var(--warning)'};">
-                ${pick.isReady ? 'Tüm malzemeler hazır' : `${pick.missingCount} eksik malzeme`}
+                ${pick.isReady ? 'Hazır' : `${pick.missingCount} eksik`}
               </span>
             </div>
-            ${!pick.isReady ? `<div class="text-xs text-[var(--muted-foreground)]"><strong>Eksikler:</strong> ${pick.missingReq.map(m => ING_MAP[m.id]?.name).join(", ")}</div>` : ""}
-            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <div class="flex flex-wrap items-center gap-2 pt-1">
               <button type="button" data-open-recipe="${r.id}"
-                class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
-                Tarifi & Eksikleri Gör
+                class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer tap">
+                Tarifi Gör
               </button>
               <button id="btn-shuffle-breakfast" type="button"
-                class="px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-xs font-semibold transition cursor-pointer">
-                Başka Kahvaltı Öner
+                class="px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-xs font-semibold transition cursor-pointer tap">
+                Başka Öner
               </button>
             </div>
           </div>
@@ -5670,23 +5824,20 @@ const DINNER_CATEGORIES = [
     function renderWeeklyPlan() {
       ensureWeeklyPlan(false);
       document.getElementById("weekly-plan-grid").innerHTML = DAYS_TR.map((day, idx) => {
-        const rid = state.weeklyPlan[idx];
-        const r = RECIPES.find(x => x.id === rid) || RECIPES[0];
+        const r = findRecipe(state.weeklyPlan[idx]) || RECIPES[0];
         const ev = evaluateRecipe(r);
         return `
           <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col shadow-xs">
             <div class="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--content)]/60 flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">${day}</span>
-              <button type="button" data-swap-day="${idx}" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] cursor-pointer">Değiştir</button>
+              <button type="button" data-swap-day="${idx}" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] cursor-pointer tap">Değiştir</button>
             </div>
-            <button type="button" data-open-recipe="${r.id}" class="flex-1 text-left p-4 flex items-center gap-3.5 hover:bg-[var(--background)]/60 transition cursor-pointer">
-              <img src="${getImgSrc(r.id)}" alt="${r.name}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+            <button type="button" data-open-recipe="${r.id}" class="flex-1 text-left p-4 flex items-center gap-3.5 hover:bg-[var(--background)]/60 transition cursor-pointer tap">
+              <img src="${getImgSrc(r)}" alt="${r.name}" class="w-18 h-18 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0" />
               <div class="min-w-0 space-y-1">
                 <div class="font-editorial text-base font-bold leading-snug line-clamp-2">${r.name}</div>
                 <div class="text-xs text-[var(--muted-foreground)]">${ev.totalTime} dk · ${state.defaultServings} kişi</div>
-                <div class="text-xs font-semibold" style="color: ${ev.isReady ? 'var(--success)' : 'var(--warning)'};">
-                  ${ev.isReady ? 'Tüm malzemeler hazır' : `${ev.missingCount} eksik`}
-                </div>
+                <div class="text-xs font-semibold" style="color: ${ev.isReady ? 'var(--success)' : 'var(--warning)'};">${ev.isReady ? 'Hazır ✓' : `${ev.missingCount} eksik`}</div>
               </div>
             </button>
           </div>
@@ -5696,10 +5847,13 @@ const DINNER_CATEGORIES = [
 
     function renderPantryView() {
       document.getElementById("default-serv-label").textContent = `${state.defaultServings} kişi`;
-      const readyDinner = RECIPES.filter(r => r.meal !== "kahvalti").map(evaluateRecipe).filter(e => e.isReady).length;
-      const readyBreakfast = RECIPES.filter(r => r.meal === "kahvalti" || r.meal === "both").map(evaluateRecipe).filter(e => e.isReady).length;
+      const ws = document.getElementById("welcome-serv-label");
+      if (ws) ws.textContent = `${state.defaultServings} kişi`;
+
+      const readyDinner = allRecipes().filter(r => r.meal !== "kahvalti").map(evaluateRecipe).filter(e => e.isReady).length;
+      const readyBreakfast = allRecipes().filter(r => r.meal === "kahvalti" || r.meal === "both").map(evaluateRecipe).filter(e => e.isReady).length;
       document.getElementById("pantry-live-stats").textContent =
-        `${state.pantry.size} malzeme seçili · Bu malzemelerle ${readyDinner} akşam yemeği ve ${readyBreakfast} kahvaltı hazır`;
+        `${state.pantry.size} malzeme seçili · ${readyDinner} akşam yemeği ve ${readyBreakfast} kahvaltı hazır`;
 
       const q = trNorm(ui.pantrySearch);
       document.getElementById("pantry-categories-grid").innerHTML = INGREDIENT_CATEGORIES.map(cat => {
@@ -5710,21 +5864,27 @@ const DINNER_CATEGORIES = [
           <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3.5 shadow-xs">
             <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
               <h2 class="font-editorial text-base font-bold">${cat.name}</h2>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${selectedInCat > 0 ? 'bg-[var(--primary)]/12 text-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">
-                ${selectedInCat}/${items.length} seçili
-              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${selectedInCat > 0 ? 'bg-[var(--primary)]/12 text-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">${selectedInCat}/${items.length}</span>
             </div>
             <div class="flex flex-wrap gap-2">
               ${items.map(i => {
                 const active = state.pantry.has(i.id);
+                const prio = state.priority.has(i.id);
                 return `
-                  <button type="button" data-ing="${i.id}"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
-                      active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-xs' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]/50'
-                    }">
-                    ${active ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
-                    <span class="text-sm leading-none">${i.icon || ""}</span><span>${i.name}</span>
-                  </button>
+                  <div class="inline-flex items-center rounded-full border transition ${
+                    active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-xs' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]/50'
+                  }">
+                    <button type="button" data-ing="${i.id}" class="inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1.5 text-xs font-medium cursor-pointer tap">
+                      <span class="text-sm leading-none">${i.icon || ""}</span>
+                      <span>${i.name}</span>
+                    </button>
+                    ${active ? `
+                      <button type="button" data-priority-ing="${i.id}" title="Önce bunu bitir"
+                        class="pr-2.5 pl-0.5 py-1.5 text-xs cursor-pointer opacity-90 hover:opacity-100">
+                        ${prio ? "★" : "☆"}
+                      </button>
+                    ` : ""}
+                  </div>
                 `;
               }).join("")}
             </div>
@@ -5735,30 +5895,29 @@ const DINNER_CATEGORIES = [
 
     function renderNavBadges() {
       document.getElementById("nav-pantry-badge-desktop").textContent = state.pantry.size;
+      document.getElementById("nav-pantry-badge-mobile").textContent = state.pantry.size;
     }
 
     function renderRecipeModal(recipeId, resetState = true) {
-      const r = RECIPES.find(x => x.id === recipeId);
+      const r = findRecipe(recipeId);
       if (!r) return;
       ui.activeRecipeId = recipeId;
       if (resetState) {
         ui.servings = state.defaultServings;
         ui.checkedSteps = new Set();
         stopTimer();
-        ui.timerSec = (r.cookTime > 0 ? r.cookTime : 10) * 60;
+        ui.timerSec = ((r.cookTime && r.cookTime > 0) ? r.cookTime : 10) * 60;
       }
 
       const ev = evaluateRecipe(r);
-      const factor = ui.servings / r.servings;
+      const factor = ui.servings / (r.servings || 4);
       const isFav = state.favorites.has(r.id);
       const cookedInfo = daysAgoText(r.id);
       const savedNote = state.notes[r.id] || "";
 
       const missingSection = ev.isReady
         ? `<div class="rounded-2xl p-4 border flex items-center gap-3" style="border-color: color-mix(in srgb, var(--success) 35%, transparent); background: color-mix(in srgb, var(--success) 8%, transparent);">
-             <div class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style="background: var(--success);">
-               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-             </div>
+             <div class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style="background: var(--success);">✓</div>
              <div>
                <div class="text-sm font-semibold" style="color: var(--success);">Tüm zorunlu malzemeler evde hazır</div>
                <div class="text-xs text-[var(--muted-foreground)]">${ev.missingOpt.length > 0 ? `İsteğe bağlı: ${ev.missingOpt.map(o => ING_MAP[o.id]?.name).join(", ")}` : "Hemen pişirmeye başlayabilirsiniz."}</div>
@@ -5766,26 +5925,23 @@ const DINNER_CATEGORIES = [
            </div>`
         : `<div class="rounded-2xl p-4 border border-[var(--border)] bg-[var(--background)] space-y-3">
              <div class="flex flex-wrap items-center justify-between gap-2">
-               <div>
-                 <h3 class="text-sm font-bold" style="color: var(--warning);">Eksik Malzemeler (${ev.missingReq.length})</h3>
-                 <p class="text-xs text-[var(--muted-foreground)]">Evde yoksa tek tıkla listeye ekleyin veya alternatifini görün</p>
-               </div>
+               <h3 class="text-sm font-bold" style="color: var(--warning);">Eksik Malzemeler (${ev.missingReq.length})</h3>
                <button type="button" data-add-all-missing="${r.id}"
-                 class="px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                 class="px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer tap">
                  Tüm Eksikleri Ekle
                </button>
              </div>
              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                ${ev.missingReq.map(item => {
                  const name = ING_MAP[item.id]?.name || item.id;
-                 const qty = `${formatQty(item.amount, factor)} ${item.unit}`.trim();
+                 const qty = `${formatQty(item.amount || 1, factor)} ${item.unit || ""}`.trim();
                  const inList = state.shopping.some(s => s.id === item.id);
                  const alt = SUBSTITUTIONS[item.id];
                  return `
-                   <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 space-y-1.5">
+                   <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 space-y-1">
                      <div class="flex items-center justify-between gap-2">
                        <div class="min-w-0">
-                         <div class="text-xs font-semibold truncate flex items-center gap-1.5"><span class="text-sm leading-none">${ingIcon(item.id)}</span><span class="truncate">${name}</span></div>
+                         <div class="text-xs font-semibold truncate flex items-center gap-1.5"><span>${ingIcon(item.id)}</span><span class="truncate">${name}</span></div>
                          <div class="text-xs text-[var(--muted-foreground)]">${qty}</div>
                        </div>
                        <div class="flex items-center gap-1 shrink-0">
@@ -5806,17 +5962,17 @@ const DINNER_CATEGORIES = [
       const pairingsHTML = r.pairings && r.pairings.length
         ? `<div class="space-y-2.5 pt-4 border-t border-[var(--border)]">
              <h3 class="font-editorial text-base font-bold">Yanına Ne Yakışır?</h3>
-             <div class="flex flex-wrap gap-2.5">
+             <div class="flex flex-wrap gap-2">
                ${r.pairings.map(pid => {
-                 const pr = RECIPES.find(x => x.id === pid);
+                 const pr = findRecipe(pid);
                  if (!pr) return "";
                  const pev = evaluateRecipe(pr);
                  return `
                    <button type="button" data-open-recipe="${pr.id}"
-                     class="inline-flex items-center gap-2.5 pr-3.5 pl-1.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-xs transition cursor-pointer">
-                     <img src="${getImgSrc(pr.id)}" alt="${pr.name}" class="w-8 h-8 rounded-full object-cover" />
+                     class="inline-flex items-center gap-2 pr-3 pl-1.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 text-xs transition cursor-pointer tap">
+                     <img src="${getImgSrc(pr)}" alt="${pr.name}" class="w-7 h-7 rounded-full object-cover" />
                      <span class="font-semibold">${pr.name}</span>
-                     <span class="text-xs" style="color: ${pev.isReady ? 'var(--success)' : 'var(--muted-foreground)'};">${pev.isReady ? 'Hazır' : `${pev.missingCount} eksik`}</span>
+                     <span style="color: ${pev.isReady ? 'var(--success)' : 'var(--muted-foreground)'};">${pev.isReady ? 'Hazır' : `${pev.missingCount} eksik`}</span>
                    </button>
                  `;
                }).join("")}
@@ -5824,31 +5980,25 @@ const DINNER_CATEGORIES = [
            </div>`
         : "";
 
-      const card = document.getElementById("recipe-modal-card");
-      card.classList.toggle("cook-large", ui.cookLarge);
-      card.innerHTML = `
+      document.getElementById("recipe-modal-card").innerHTML = `
         <div class="relative h-56 sm:h-72 overflow-hidden bg-[var(--content)]">
-          <img src="${getImgSrc(r.id)}" alt="${r.name}" class="w-full h-full object-cover" />
+          <img src="${getImgSrc(r)}" alt="${r.name}" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
           <div class="absolute top-4 right-4 flex items-center gap-2">
-            <button type="button" id="btn-cook-large"
-              class="px-3 h-9 rounded-full bg-white/92 hover:bg-white text-[#362624] text-xs font-semibold shadow cursor-pointer">
-              ${ui.cookLarge ? "Normal Yazı" : "Büyük Yazı"}
-            </button>
             <button type="button" data-fav="${r.id}"
-              class="w-9 h-9 rounded-full bg-white/92 hover:bg-white text-[#362624] flex items-center justify-center shadow cursor-pointer">
+              class="w-9 h-9 rounded-full bg-white/92 hover:bg-white text-[#362624] flex items-center justify-center shadow cursor-pointer tap">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? '#B55267' : 'none'}" stroke="${isFav ? '#B55267' : 'currentColor'}" stroke-width="2">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
               </svg>
             </button>
             <button type="button" data-close="recipe-modal"
-              class="w-9 h-9 rounded-full bg-white/92 hover:bg-white text-[#362624] flex items-center justify-center text-sm font-bold shadow cursor-pointer" aria-label="Kapat">✕</button>
+              class="w-9 h-9 rounded-full bg-white/92 hover:bg-white text-[#362624] flex items-center justify-center text-sm font-bold shadow cursor-pointer tap" aria-label="Kapat">✕</button>
           </div>
           <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs font-medium">${r.category}</span>
-              <span class="px-2.5 py-0.5 rounded-full font-semibold" style="background: ${ev.isReady ? '#4E7A5B' : '#f59e0b'}; color: ${ev.isReady ? '#fff' : '#1c1917'};">
-                ${ev.isReady ? 'Tüm malzemeler hazır' : `%${ev.pct} uyum · ${ev.missingCount} eksik`}
+              <span class="px-2.5 py-0.5 rounded-full font-semibold" style="background: ${ev.isReady ? '#4D7C5F' : '#f59e0b'}; color: ${ev.isReady ? '#fff' : '#1c1917'};">
+                ${ev.isReady ? 'Hazır' : `%${ev.pct} uyum · ${ev.missingCount} eksik`}
               </span>
               ${cookedInfo ? `<span class="px-2.5 py-0.5 rounded-full bg-black/55 text-white">${cookedInfo}</span>` : ""}
             </div>
@@ -5856,15 +6006,21 @@ const DINNER_CATEGORIES = [
           </div>
         </div>
 
-        <div class="p-5 sm:p-7 space-y-6">
-          <!-- Meta + Action Bar -->
+        <div class="p-5 sm:p-7 space-y-6 pb-24 sm:pb-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
             <div class="space-y-2 max-w-xl">
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${r.description}</p>
-              <button type="button" data-mark-cooked="${r.id}"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] transition cursor-pointer">
-                <span>${cookedInfo === "Bugün yapıldı" ? "Bugün yapıldı ✓" : "Bugün Yaptım olarak işaretle"}</span>
-              </button>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${r.description || ""}</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-start-cook"
+                  class="px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer tap">
+                  Pişirmeye Başla →
+                </button>
+                <button type="button" data-mark-cooked="${r.id}"
+                  class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] cursor-pointer tap">
+                  ${cookedInfo === "Bugün yapıldı" ? "Bugün yapıldı ✓" : "Bugün Yaptım"}
+                </button>
+                ${r.isCustom ? `<button type="button" data-del-custom="${r.id}" class="px-3 py-2 rounded-full text-xs font-semibold text-[var(--error)] border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">Tarifi Sil</button>` : ""}
+              </div>
             </div>
             <div class="flex items-center gap-2.5 shrink-0 text-xs">
               <div class="text-center px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
@@ -5878,25 +6034,11 @@ const DINNER_CATEGORIES = [
               <div class="text-center px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
                 <div class="text-[var(--muted-foreground)]">Porsiyon</div>
                 <div class="flex items-center gap-2 mt-0.5">
-                  <button type="button" data-servings="-1" class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] font-bold hover:bg-[var(--content)] cursor-pointer">−</button>
+                  <button type="button" data-servings="-1" class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">−</button>
                   <span class="font-bold text-sm min-w-[2.5rem]">${ui.servings} kişi</span>
-                  <button type="button" data-servings="1" class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] font-bold hover:bg-[var(--content)] cursor-pointer">+</button>
+                  <button type="button" data-servings="1" class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">+</button>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- Inline Kitchen Timer -->
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)]/45 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Mutfak Sayacı</span>
-              <span id="timer-display" class="font-mono text-lg font-bold tabular-nums">${formatTimer(ui.timerSec)}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-timer-add="60" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">+1 dk</button>
-              <button type="button" data-timer-add="300" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">+5 dk</button>
-              <button type="button" id="btn-timer-start" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">${ui.timerRunning ? "Duraklat" : "Başlat"}</button>
-              <button type="button" id="btn-timer-reset" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">Sıfırla</button>
             </div>
           </div>
 
@@ -5906,17 +6048,16 @@ const DINNER_CATEGORIES = [
             <div class="space-y-3">
               <h3 class="font-editorial text-lg font-bold">Malzemeler</h3>
               <ul class="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
-                ${r.ingredients.map(item => {
+                ${(r.ingredients || []).map(item => {
                   const have = state.pantry.has(item.id);
                   const name = ING_MAP[item.id]?.name || item.id;
-                  const qty = `${formatQty(item.amount, factor)} ${item.unit}`.trim();
+                  const qty = `${formatQty(item.amount || 1, factor)} ${item.unit || ""}`.trim();
                   return `
-                    <li class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm ing-text">
-                      <button type="button" data-mark-have="${item.id}" class="flex items-center gap-2.5 text-left min-w-0 flex-1 cursor-pointer">
-                        <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${have ? 'border-transparent text-white' : 'border-[var(--border)]'}" style="${have ? 'background: var(--success);' : ''}">
-                          ${have ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
-                        </span>
-                        <span class="text-sm leading-none shrink-0">${ingIcon(item.id)}</span><span class="truncate font-medium">${name}</span>
+                    <li class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                      <button type="button" data-mark-have="${item.id}" class="flex items-center gap-2 text-left min-w-0 flex-1 cursor-pointer">
+                        <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${have ? 'border-transparent text-white' : 'border-[var(--border)]'}" style="${have ? 'background: var(--success);' : ''}">${have ? "✓" : ""}</span>
+                        <span class="text-sm leading-none shrink-0">${ingIcon(item.id)}</span>
+                        <span class="truncate font-medium">${name}</span>
                         ${!have && !item.optional ? '<span class="text-xs font-semibold shrink-0" style="color: var(--warning);">(Eksik)</span>' : ''}
                       </button>
                       <span class="text-xs text-[var(--muted-foreground)] whitespace-nowrap shrink-0">${qty}</span>
@@ -5924,12 +6065,17 @@ const DINNER_CATEGORIES = [
                   `;
                 }).join("")}
               </ul>
+              ${r.extraIngredients && r.extraIngredients.length ? `
+                <div class="text-xs text-[var(--muted-foreground)] px-1">
+                  <strong>Ek malzemeler:</strong> ${r.extraIngredients.join(", ")}
+                </div>
+              ` : ""}
             </div>
 
             <div class="space-y-4">
-              <div>
+              <div class="flex items-center justify-between">
                 <h3 class="font-editorial text-lg font-bold">Hazırlanışı</h3>
-                <p class="text-xs text-[var(--muted-foreground)]">Yaptığınız adımlara tıklayarak üzerini çizebilirsiniz</p>
+                <span class="text-xs text-[var(--muted-foreground)]">${r.steps.length} adım</span>
               </div>
               <ol class="space-y-2.5">
                 ${r.steps.map((st, idx) => {
@@ -5939,7 +6085,7 @@ const DINNER_CATEGORIES = [
                       <button type="button" data-step="${idx}"
                         class="w-full text-left flex items-start gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/40 transition cursor-pointer ${done ? 'step-done' : ''}">
                         <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${done ? 'text-white' : 'bg-[var(--primary)]/12 text-[var(--primary)]'}" style="${done ? 'background: var(--success);' : ''}">${idx + 1}</span>
-                        <span class="text-sm leading-relaxed step-text">${st}</span>
+                        <span class="text-sm leading-relaxed">${st}</span>
                       </button>
                     </li>
                   `;
@@ -5953,10 +6099,9 @@ const DINNER_CATEGORIES = [
                 </div>
               ` : ""}
 
-              <!-- Personal Note -->
               <div class="space-y-1.5 pt-2">
                 <label for="recipe-note-input" class="text-xs font-bold block">Kişisel Ev Notum</label>
-                <textarea id="recipe-note-input" data-note-recipe="${r.id}" rows="2" placeholder="Örn: Çocuklar pul bibersiz seviyor, tuzu biraz az koy..."
+                <textarea id="recipe-note-input" data-note-recipe="${r.id}" rows="2" placeholder="Örn: Çocuklar pul bibersiz seviyor..."
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30">${savedNote.replace(/</g, "&lt;")}</textarea>
               </div>
             </div>
@@ -5972,6 +6117,95 @@ const DINNER_CATEGORIES = [
       document.body.style.overflow = "hidden";
     }
 
+    // ---------- Add Custom Family Recipe Modal ----------
+    function openAddRecipeModal() {
+      ui.addSelectedIngs = new Set();
+      document.getElementById("add-recipe-card").innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Kendi Tarifimi Ekle</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Aile tarifleriniz Dolabım ile otomatik eşleşir</p>
+          </div>
+          <button type="button" data-close="add-recipe-modal" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-sm cursor-pointer">✕</button>
+        </div>
+
+        <form id="custom-recipe-form" class="space-y-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold">Yemek Adı *</label>
+            <input id="cr-name" required placeholder="Örn: Annemin Kıymalı Böreği"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold">Kategori</label>
+              <select id="cr-cat" class="w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                <option>Ana Yemek</option><option>Çorba</option><option>Zeytinyağlı</option>
+                <option>Pilav &amp; Makarna</option><option>Börek &amp; Hamur İşi</option>
+                <option>Salatalar</option><option>Mezeler</option><option>Kahvaltılık</option><option>Tatlı</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold">Öğün</label>
+              <select id="cr-meal" class="w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                <option value="aksam">Akşam Yemeği</option>
+                <option value="kahvalti">Kahvaltı</option>
+                <option value="both">Her İkisi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold">Hazırlık (dk)</label>
+              <input id="cr-prep" type="number" min="0" value="15" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold">Pişirme (dk)</label>
+              <input id="cr-cook" type="number" min="0" value="25" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold">Kişilik</label>
+              <input id="cr-serv" type="number" min="1" max="20" value="${state.defaultServings}" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold">Kısa Açıklama</label>
+            <input id="cr-desc" placeholder="Yemeği kısaca tarif edin..."
+              class="w-full px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-semibold block">Dolabım’dan Malzemeler Seçin *</label>
+            <div id="cr-ing-picker" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              ${INGREDIENTS.map(i => `
+                <button type="button" data-cr-ing="${i.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                  <span>${i.icon}</span><span>${i.name}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold">Yapılış Adımları (Her satıra 1 adım) *</label>
+            <textarea id="cr-steps" required rows="4" placeholder="Soğanları kavurun.&#10;Kıymayı ekleyip pişirin.&#10;Fırında 25 dakika pişirin."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm"></textarea>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close="add-recipe-modal" class="px-4 py-2.5 rounded-full border border-[var(--border)] text-xs font-semibold cursor-pointer">Vazgeç</button>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer tap">Tarifi Kaydet</button>
+          </div>
+        </form>
+      `;
+
+      const modal = document.getElementById("add-recipe-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
     function renderShoppingBadge() {
       const count = state.shopping.filter(i => !i.checked).length;
       const badge = document.getElementById("shopping-badge");
@@ -5982,18 +6216,16 @@ const DINNER_CATEGORIES = [
     function renderShoppingList() {
       const body = document.getElementById("shopping-list-body");
       if (!state.shopping.length) {
-        body.innerHTML = `<div class="text-center py-12 space-y-2"><p class="font-editorial text-base font-bold">Listeniz şu an boş</p><p class="text-xs text-[var(--muted-foreground)]">Bir tarif veya haftalık plan seçip eksikleri ekleyebilirsiniz.</p></div>`;
+        body.innerHTML = `<div class="text-center py-12 space-y-2"><p class="font-editorial text-base font-bold">Listeniz şu an boş</p><p class="text-xs text-[var(--muted-foreground)]">Tarif veya haftalık plandan eksikleri ekleyebilirsiniz.</p></div>`;
         return;
       }
       body.innerHTML = state.shopping.map((item, idx) => `
         <div class="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5">
           <button type="button" data-shop-toggle="${idx}" class="flex items-start gap-2.5 text-left min-w-0 flex-1 cursor-pointer">
-            <span class="mt-0.5 w-4 h-4 rounded flex items-center justify-center shrink-0 border ${item.checked ? 'border-transparent text-white' : 'border-[var(--border)]'}" style="${item.checked ? 'background: var(--success);' : ''}">
-              ${item.checked ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
-            </span>
+            <span class="mt-0.5 w-4 h-4 rounded flex items-center justify-center shrink-0 border ${item.checked ? 'border-transparent text-white' : 'border-[var(--border)]'}" style="${item.checked ? 'background: var(--success);' : ''}">${item.checked ? "✓" : ""}</span>
             <div class="min-w-0 ${item.checked ? 'opacity-50 line-through' : ''}">
-              <div class="text-sm font-medium truncate flex items-center gap-1.5"><span class="text-sm leading-none">${ingIcon(item.id)}</span><span class="truncate">${item.name}</span>${item.note ? ` <span class="text-xs text-[var(--muted-foreground)]">(${item.note})</span>` : ''}</div>
-              ${item.from && item.from.length ? `<div class="text-xs text-[var(--muted-foreground)] truncate">${item.from.join(", ")}</div>` : ''}
+              <div class="text-sm font-medium truncate flex items-center gap-1.5"><span>${ingIcon(item.id)}</span><span class="truncate">${item.name}</span>${item.note ? `<span class="text-xs text-[var(--muted-foreground)]">(${item.note})</span>` : ''}</div>
+              ${item.from && item.from.length ? `<div class="text-xs text-[var(--muted-foreground)] truncate">${item.from.length > 1 ? `${item.from.length} yemek: ` : ""}${item.from.join(", ")}</div>` : ''}
             </div>
           </button>
           <button type="button" data-shop-del="${idx}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1.5 py-1 cursor-pointer">✕</button>
@@ -6013,7 +6245,7 @@ const DINNER_CATEGORIES = [
       el.classList.add("hidden");
       el.classList.remove("flex");
       if (id === "recipe-modal") { ui.activeRecipeId = null; stopTimer(); }
-      const anyOpen = ["recipe-modal", "shopping-drawer"].some(mid => !document.getElementById(mid).classList.contains("hidden"));
+      const anyOpen = ["recipe-modal", "shopping-drawer", "add-recipe-modal", "cook-mode", "welcome-modal"].some(mid => !document.getElementById(mid).classList.contains("hidden"));
       if (!anyOpen) document.body.style.overflow = "";
     }
 
@@ -6028,7 +6260,7 @@ const DINNER_CATEGORIES = [
       renderRadioUI();
     }
 
-    // ---------- Events ----------
+    // ---------- Global Event Delegation ----------
     document.addEventListener("click", (e) => {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) { switchTab(navBtn.dataset.nav); return; }
@@ -6036,16 +6268,59 @@ const DINNER_CATEGORIES = [
       const closeBtn = e.target.closest("[data-close]");
       if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
 
+      if (e.target.closest("[data-open-add-recipe]")) { openAddRecipeModal(); return; }
+
+      const crIng = e.target.closest("[data-cr-ing]");
+      if (crIng) {
+        const id = crIng.dataset.crIng;
+        if (ui.addSelectedIngs.has(id)) {
+          ui.addSelectedIngs.delete(id);
+          crIng.style.background = ""; crIng.style.color = ""; crIng.style.borderColor = "";
+        } else {
+          ui.addSelectedIngs.add(id);
+          crIng.style.background = "var(--primary)"; crIng.style.color = "var(--primary-foreground)"; crIng.style.borderColor = "var(--primary)";
+        }
+        return;
+      }
+
+      if (e.target.closest("#btn-start-cook")) { openCookMode(ui.activeRecipeId); return; }
+      if (e.target.closest("#btn-close-cook")) { closeCookMode(); return; }
+      if (e.target.closest("#btn-cook-prev")) { ui.cookStepIdx--; renderCookMode(); return; }
+      if (e.target.closest("#btn-cook-next")) {
+        const r = findRecipe(ui.activeRecipeId);
+        if (r && ui.cookStepIdx >= r.steps.length - 1) {
+          state.history[r.id] = Date.now();
+          saveState();
+          closeCookMode();
+          renderDinnerView();
+          showToast("Elinize sağlık! Afiyet olsun");
+        } else {
+          ui.cookStepIdx++; renderCookMode();
+        }
+        return;
+      }
+
+      const delCustom = e.target.closest("[data-del-custom]");
+      if (delCustom) {
+        const id = delCustom.dataset.delCustom;
+        state.customRecipes = state.customRecipes.filter(x => x.id !== id);
+        saveState();
+        closeModal("recipe-modal");
+        renderAll();
+        showToast("Tarif silindi");
+        return;
+      }
+
       if (e.target.closest("#btn-shuffle-menu")) { ui.menuSeed++; renderDinnerHero(); return; }
       if (e.target.closest("#btn-add-menu-missing")) {
         let added = 0;
         currentDinnerMenu.forEach(({ ev }) => {
-          const factor = state.defaultServings / ev.recipe.servings;
+          const factor = state.defaultServings / (ev.recipe.servings || 4);
           ev.missingReq.forEach(item => {
-            if (addToShopping(item.id, ev.recipe.name, `${formatQty(item.amount, factor)} ${item.unit}`.trim())) added++;
+            if (addToShopping(item.id, ev.recipe.name, `${formatQty(item.amount || 1, factor)} ${item.unit || ""}`.trim())) added++;
           });
         });
-        showToast(added > 0 ? `Menüden ${added} eksik listeye eklendi` : "Menü eksikleri zaten listenizde");
+        showToast(added > 0 ? `Menüden ${added} eksik eklendi` : "Menü eksikleri zaten listede");
         return;
       }
       if (e.target.closest("#btn-shuffle-breakfast")) { ui.breakfastSeed++; renderBreakfastView(); return; }
@@ -6054,46 +6329,29 @@ const DINNER_CATEGORIES = [
       if (swapDay) { swapDayMeal(parseInt(swapDay.dataset.swapDay, 10)); return; }
 
       const quickBtn = e.target.closest("[data-quick]");
-      if (quickBtn) {
-        ui.quickFilter = ui.quickFilter === quickBtn.dataset.quick ? null : quickBtn.dataset.quick;
-        renderDinnerView();
-        return;
-      }
+      if (quickBtn) { ui.quickFilter = ui.quickFilter === quickBtn.dataset.quick ? null : quickBtn.dataset.quick; renderDinnerView(); return; }
+
+      const prioBtn = e.target.closest("[data-priority-ing]");
+      if (prioBtn) { togglePriorityItem(prioBtn.dataset.priorityIng, e); return; }
 
       const defServ = e.target.closest("[data-default-serv]");
       if (defServ) {
         state.defaultServings = Math.max(1, Math.min(10, state.defaultServings + parseInt(defServ.dataset.defaultServ, 10)));
-        saveState(); renderAll(); showToast(`Ev kişi sayısı ${state.defaultServings} olarak kaydedildi`);
-        return;
+        saveState(); renderAll(); return;
       }
 
       const cookedBtn = e.target.closest("[data-mark-cooked]");
       if (cookedBtn) {
         const id = cookedBtn.dataset.markCooked;
         state.history[id] = Date.now();
-        saveState();
-        renderDinnerView();
-        renderRecipeModal(id, false);
+        saveState(); renderDinnerView(); renderRecipeModal(id, false);
         showToast("Kaydedildi! Bu hafta tekrar önerilmeyecek");
-        return;
-      }
-
-      if (e.target.closest("#btn-cook-large")) {
-        ui.cookLarge = !ui.cookLarge;
-        renderRecipeModal(ui.activeRecipeId, false);
         return;
       }
 
       const tAdd = e.target.closest("[data-timer-add]");
       if (tAdd) { ui.timerSec += parseInt(tAdd.dataset.timerAdd, 10); updateTimerDOM(); return; }
-      if (e.target.closest("#btn-timer-start")) { toggleTimer(); return; }
-      if (e.target.closest("#btn-timer-reset")) {
-        stopTimer();
-        const r = RECIPES.find(x => x.id === ui.activeRecipeId);
-        ui.timerSec = ((r && r.cookTime > 0) ? r.cookTime : 10) * 60;
-        updateTimerDOM();
-        return;
-      }
+      if (e.target.closest(".js-timer-toggle")) { toggleTimer(); return; }
 
       const stationBtn = e.target.closest("[data-station]");
       if (stationBtn) { playRadioStation(stationBtn.dataset.station); return; }
@@ -6113,34 +6371,21 @@ const DINNER_CATEGORIES = [
       const addOneBtn = e.target.closest("[data-add-shop]");
       if (addOneBtn) {
         const added = addToShopping(addOneBtn.dataset.addShop, addOneBtn.dataset.shopRecipe, addOneBtn.dataset.shopQty);
-        showToast(added ? `${ING_MAP[addOneBtn.dataset.addShop]?.name} listeye eklendi` : "Zaten listenizde");
-        renderRecipeModal(ui.activeRecipeId, false);
-        return;
+        showToast(added ? `${ING_MAP[addOneBtn.dataset.addShop]?.name} eklendi` : "Zaten listede");
+        renderRecipeModal(ui.activeRecipeId, false); return;
       }
 
       const markHaveBtn = e.target.closest("[data-mark-have]");
-      if (markHaveBtn) {
-        const id = markHaveBtn.dataset.markHave;
-        const was = state.pantry.has(id);
-        togglePantryItem(id);
-        showToast(was ? `${ING_MAP[id]?.name} eksik olarak işaretlendi` : `${ING_MAP[id]?.name} evde var olarak işaretlendi`);
-        return;
-      }
+      if (markHaveBtn) { togglePantryItem(markHaveBtn.dataset.markHave); return; }
 
       const servBtn = e.target.closest("[data-servings]");
-      if (servBtn) {
-        ui.servings = Math.max(1, Math.min(12, ui.servings + parseInt(servBtn.dataset.servings, 10)));
-        renderRecipeModal(ui.activeRecipeId, false);
-        return;
-      }
+      if (servBtn) { ui.servings = Math.max(1, Math.min(12, ui.servings + parseInt(servBtn.dataset.servings, 10))); renderRecipeModal(ui.activeRecipeId, false); return; }
 
       const stepBtn = e.target.closest("[data-step]");
       if (stepBtn) {
         const idx = parseInt(stepBtn.dataset.step, 10);
-        if (ui.checkedSteps.has(idx)) ui.checkedSteps.delete(idx);
-        else ui.checkedSteps.add(idx);
-        renderRecipeModal(ui.activeRecipeId, false);
-        return;
+        if (ui.checkedSteps.has(idx)) ui.checkedSteps.delete(idx); else ui.checkedSteps.add(idx);
+        renderRecipeModal(ui.activeRecipeId, false); return;
       }
 
       const shopToggle = e.target.closest("[data-shop-toggle]");
@@ -6149,22 +6394,47 @@ const DINNER_CATEGORIES = [
         if (state.shopping[idx]) { state.shopping[idx].checked = !state.shopping[idx].checked; saveState(); renderShoppingBadge(); renderShoppingList(); }
         return;
       }
-
       const shopDel = e.target.closest("[data-shop-del]");
-      if (shopDel) {
-        state.shopping.splice(parseInt(shopDel.dataset.shopDel, 10), 1);
-        saveState(); renderShoppingBadge(); renderShoppingList();
-        return;
-      }
+      if (shopDel) { state.shopping.splice(parseInt(shopDel.dataset.shopDel, 10), 1); saveState(); renderShoppingBadge(); renderShoppingList(); return; }
 
       const openRecipe = e.target.closest("[data-open-recipe]");
       if (openRecipe) { renderRecipeModal(openRecipe.dataset.openRecipe, true); return; }
     });
 
+    document.addEventListener("submit", (e) => {
+      if (e.target.id === "custom-recipe-form") {
+        e.preventDefault();
+        const name = document.getElementById("cr-name").value.trim();
+        const steps = document.getElementById("cr-steps").value.split("\n").map(s => s.trim()).filter(Boolean);
+        if (!name || !steps.length) { showToast("Yemek adı ve adımlar zorunludur"); return; }
+        const ings = [...ui.addSelectedIngs].map(id => ({ id, amount: 1, unit: "ölçü" }));
+        const newRec = {
+          id: "custom_" + Date.now(),
+          name,
+          category: document.getElementById("cr-cat").value,
+          meal: document.getElementById("cr-meal").value,
+          prepTime: parseInt(document.getElementById("cr-prep").value, 10) || 10,
+          cookTime: parseInt(document.getElementById("cr-cook").value, 10) || 20,
+          servings: parseInt(document.getElementById("cr-serv").value, 10) || state.defaultServings,
+          difficulty: "Ev Tarifi",
+          description: document.getElementById("cr-desc").value.trim() || "Özel ev tarifim.",
+          ingredients: ings,
+          steps,
+          tags: [],
+          pairings: [],
+          isCustom: true
+        };
+        state.customRecipes.unshift(newRec);
+        saveState();
+        closeModal("add-recipe-modal");
+        renderAll();
+        showToast(`${name} tariflerinize eklendi`);
+      }
+    });
+
     document.addEventListener("input", (e) => {
       if (e.target.id === "recipe-note-input") {
-        const rid = e.target.dataset.noteRecipe;
-        state.notes[rid] = e.target.value;
+        state.notes[e.target.dataset.noteRecipe] = e.target.value;
         saveState();
       }
     });
@@ -6181,22 +6451,18 @@ const DINNER_CATEGORIES = [
       renderDinnerView();
     });
 
-    document.getElementById("btn-regen-week").addEventListener("click", () => {
-      ensureWeeklyPlan(true); renderWeeklyPlan(); showToast("Yeni haftalık plan oluşturuldu");
-    });
+    document.getElementById("btn-regen-week").addEventListener("click", () => { ensureWeeklyPlan(true); renderWeeklyPlan(); showToast("Yeni haftalık plan hazır"); });
     document.getElementById("btn-week-to-shop").addEventListener("click", () => {
       ensureWeeklyPlan(false);
       let added = 0;
       state.weeklyPlan.forEach(rid => {
-        const r = RECIPES.find(x => x.id === rid);
+        const r = findRecipe(rid);
         if (!r) return;
         const ev = evaluateRecipe(r);
-        const factor = state.defaultServings / r.servings;
-        ev.missingReq.forEach(item => {
-          if (addToShopping(item.id, r.name, `${formatQty(item.amount, factor)} ${item.unit}`.trim())) added++;
-        });
+        const factor = state.defaultServings / (r.servings || 4);
+        ev.missingReq.forEach(item => { if (addToShopping(item.id, r.name, `${formatQty(item.amount || 1, factor)} ${item.unit || ""}`.trim())) added++; });
       });
-      showToast(added > 0 ? `Haftalık plandan ${added} eksik listeye eklendi` : "Tüm eksikler zaten listenizde");
+      showToast(added > 0 ? `Plandan ${added} eksik eklendi` : "Eksikler zaten listede");
     });
 
     document.getElementById("btn-preset-basic").addEventListener("click", () => {
@@ -6204,7 +6470,7 @@ const DINNER_CATEGORIES = [
       saveState(); renderAll(); showToast("Temel mutfak malzemeleri seçildi");
     });
     document.getElementById("btn-clear-pantry").addEventListener("click", () => {
-      state.pantry.clear(); saveState(); renderAll(); showToast("Malzeme seçimleri temizlendi");
+      state.pantry.clear(); state.priority.clear(); saveState(); renderAll(); showToast("Seçimler temizlendi");
     });
 
     document.getElementById("btn-radio-toggle").addEventListener("click", () => {
@@ -6212,13 +6478,11 @@ const DINNER_CATEGORIES = [
       document.getElementById("radio-panel").classList.toggle("hidden", !ui.radioOpen);
       renderRadioUI();
     });
-    document.getElementById("btn-radio-close").addEventListener("click", () => {
-      ui.radioOpen = false;
-      document.getElementById("radio-panel").classList.add("hidden");
-    });
+    document.getElementById("btn-radio-close").addEventListener("click", () => { ui.radioOpen = false; document.getElementById("radio-panel").classList.add("hidden"); });
     document.getElementById("btn-radio-play").addEventListener("click", toggleRadioPlay);
     document.getElementById("radio-volume").addEventListener("input", (e) => {
-      radioAudio.volume = parseFloat(e.target.value); if (ambientMaster) ambientMaster.gain.value = parseFloat(e.target.value) * 0.14;
+      radioAudio.volume = parseFloat(e.target.value);
+      if (ambientMaster) ambientMaster.gain.value = parseFloat(e.target.value) * 0.14;
     });
 
     document.getElementById("btn-shopping").addEventListener("click", () => {
@@ -6239,12 +6503,35 @@ const DINNER_CATEGORIES = [
       state.shopping = []; saveState(); renderShoppingBadge(); renderShoppingList(); showToast("Liste temizlendi");
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") ["recipe-modal", "shopping-drawer"].forEach(closeModal);
+    document.getElementById("btn-welcome-start").addEventListener("click", () => {
+      state.onboarded = true;
+      saveState();
+      closeModal("welcome-modal");
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("cook-mode").classList.contains("hidden")) {
+        if (e.key === "ArrowRight") document.getElementById("btn-cook-next")?.click();
+        if (e.key === "ArrowLeft") document.getElementById("btn-cook-prev")?.click();
+        if (e.key === "Escape") closeCookMode();
+        return;
+      }
+      if (e.key === "Escape") ["recipe-modal", "shopping-drawer", "add-recipe-modal"].forEach(closeModal);
+    });
+
+    // Register Service Worker on http(s)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
     renderAll();
     switchTab("aksam");
+    if (!state.onboarded) {
+      const wm = document.getElementById("welcome-modal");
+      wm.classList.remove("hidden");
+      wm.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
   </script>
 </body>
 </html>
