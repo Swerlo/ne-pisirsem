@@ -1,4 +1,4 @@
-const CACHE_NAME = "ne-pisirsem-v5";
+const CACHE_NAME = "ne-pisirsem-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",

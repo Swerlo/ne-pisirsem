@@ -142,6 +142,8 @@
               <option value="time">En Hızlı</option>
               <option value="name">A–Z</option>
             </select>
+            <button type="button" data-open-request-recipe
+              class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-full text-xs font-semibold bg-[var(--primary)]/12 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition cursor-pointer whitespace-nowrap tap">Tarif İste</button>
             <button type="button" data-open-add-recipe
               class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] transition cursor-pointer whitespace-nowrap tap"
               title="Kendi tarifini ekle">
@@ -175,10 +177,12 @@
       <div id="dinner-empty" class="hidden rounded-3xl border border-dashed border-[var(--border)] bg-[var(--card)] p-12 text-center space-y-3">
         <h3 class="font-editorial text-lg font-bold">Bu filtreye uygun yemek bulunamadı</h3>
         <p class="text-sm text-[var(--muted-foreground)]">Filtreleri temizleyebilir veya yeni bir ev tarifi ekleyebilirsiniz.</p>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="btn-empty-request" type="button" class="px-5 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer tap">Bu Yemeği Tarif İste →</button>
         <button id="btn-reset-dinner" type="button"
           class="px-5 py-2 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer tap">
           Filtreleri Sıfırla
-        </button>
+        </button></div>
       </div>
     </section>
 
@@ -327,6 +331,13 @@
   <div id="add-recipe-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4">
     <div class="absolute inset-0 bg-black/55 modal-backdrop" data-close="add-recipe-modal"></div>
     <div id="add-recipe-card" class="relative w-full h-full sm:h-auto sm:max-h-[88vh] sm:max-w-xl bg-[var(--card)] sm:rounded-3xl border border-[var(--border)] shadow-2xl overflow-y-auto no-scrollbar fade-in p-5 sm:p-7 space-y-5"></div>
+  </div>
+
+  
+  <!-- Request New Recipe Modal ("Tarif İste") -->
+  <div id="request-recipe-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-black/55 modal-backdrop" data-close="request-recipe-modal"></div>
+    <div id="request-recipe-card" class="relative w-full h-full sm:h-auto sm:max-h-[88vh] sm:max-w-lg bg-[var(--card)] sm:rounded-3xl border border-[var(--border)] shadow-2xl overflow-y-auto no-scrollbar fade-in p-5 sm:p-7 space-y-5"></div>
   </div>
 
   <!-- First-Time Welcome Onboarding Modal -->
@@ -5157,7 +5168,8 @@ const DINNER_CATEGORIES = [
       const id = typeof rOrId === "string" ? rOrId : rOrId.id;
       if (EMBEDDED_IMAGES && EMBEDDED_IMAGES[id]) return EMBEDDED_IMAGES[id];
       const rec = typeof rOrId === "object" ? rOrId : findRecipe(id);
-      if (rec && rec.isCustom) return customPlaceholderImg(rec.name);
+      if (rec && rec.customImage) return rec.customImage;
+      if (rec && rec.isCustom) return customPlaceholderImg();
       return `images/${id}.jpg`;
     }
 
@@ -6118,6 +6130,306 @@ const DINNER_CATEGORIES = [
     }
 
     // ---------- Add Custom Family Recipe Modal ----------
+    
+    // Curated ready-to-add bonus recipes triggered instantaneously by "Tarif İste"
+    const BONUS_REQUEST_RECIPES = [
+      {
+        keys: ["yaprak sarma", "sarma", "zeytinyagli sarma", "dolma"],
+        name: "Zeytinyağlı Yaprak Sarma",
+        category: "Zeytinyağlı", meal: "aksam", prepTime: 35, cookTime: 40, servings: 6,
+        description: "İncecik sarılmış asma yaprağı içinde baharatlı, bol soğanlı, limonlu ve zeytinyağlı geleneksel pirinç harcı.",
+        ingredients: [{ id: "pirinc", amount: 1.5, unit: "su bardağı" }, { id: "sogan", amount: 3, unit: "adet" }, { id: "zeytinyagi", amount: 6, unit: "yemek kaşığı" }, { id: "domates_salcasi", amount: 1, unit: "yemek kaşığı" }, { id: "maydanoz", amount: 0.5, unit: "demet" }, { id: "kuru_nane", amount: 1, unit: "tatlı kaşığı" }, { id: "karabiber", amount: 1, unit: "çay kaşığı" }, { id: "limon", amount: 1, unit: "adet" }, { id: "tuz", amount: 1, unit: "tatlı kaşığı" }],
+        extraIngredients: ["Asma yaprağı (yaklaşık 400 g)"],
+        steps: [
+          "Asma yapraklarını sıcak suda 5 dakika bekletip süzün.",
+          "Zeytinyağında yemeklik doğranmış soğanları kavurun; salça, yıkanmış pirinç, nane, karabiber ve tuzu ekleyip 3 dakika çevirin.",
+          "1 çay bardağı sıcak su ekleyip pirinçler hafif diriyken ocaktan alın, kıyılmış maydanozu karıştırın.",
+          "Yaprakların parlak yüzü alta gelecek şekilde iç harç koyup kenarlarını katlayarak incecik sarın.",
+          "Tencereye dizip üzerine limon dilimleri, zeytinyağı ve 2 su bardağı sıcak su ekleyin; kısık ateşte 35-40 dakika pişirin."
+        ]
+      },
+      {
+        keys: ["ispanak", "ispanak yemegi", "pirincli ispanak"],
+        name: "Pirinçli Ispanak Yemeği",
+        category: "Ana Yemek", meal: "aksam", prepTime: 15, cookTime: 25, servings: 4,
+        description: "Soğan, salça ve az pirinçle pişirilen, yanında sarımsaklı yoğurtla harika giden şifalı ev yemeği.",
+        ingredients: [{ id: "sogan", amount: 1, unit: "adet" }, { id: "domates_salcasi", amount: 1, unit: "yemek kaşığı" }, { id: "pirinc", amount: 0.5, unit: "çay bardağı" }, { id: "sivi_yag", amount: 3, unit: "yemek kaşığı" }, { id: "yogurt", amount: 1, unit: "su bardağı", optional: true }, { id: "tuz", amount: 1, unit: "tatlı kaşığı" }, { id: "pul_biber", amount: 0.5, unit: "çay kaşığı" }],
+        extraIngredients: ["Ispanak (750 g)"],
+        steps: [
+          "Ispanakları bol suda yıkayıp iri doğrayın.",
+          "Tencerede sıvı yağda soğanı kavurun, salçayı ekleyip kokusu çıkana kadar çevirin.",
+          "Ispanakları azar azar tencereye ekleyip sönmesini bekleyin.",
+          "Yıkanmış pirinç, 1 çay bardağı sıcak su, tuz ve pul biber ekleyip kısık ateşte 15-20 dakika pişirin.",
+          "İsteğe göre sarımsaklı yoğurtla servis edin."
+        ]
+      },
+      {
+        keys: ["firinda tavuk patates", "tavuk patates", "tepsi tavuk"],
+        name: "Fırında Soslu Tavuk Patates",
+        category: "Ana Yemek", meal: "aksam", prepTime: 15, cookTime: 40, servings: 4,
+        description: "Sarımsaklı, kekikli, salçalı yoğurt sosuyla marine edilip nar gibi kızaran pratik fırın yemeği.",
+        ingredients: [{ id: "tavuk_but", amount: 600, unit: "g" }, { id: "patates", amount: 4, unit: "adet" }, { id: "sogan", amount: 1, unit: "adet" }, { id: "sarimsak", amount: 3, unit: "diş" }, { id: "yogurt", amount: 2, unit: "yemek kaşığı" }, { id: "domates_salcasi", amount: 1, unit: "yemek kaşığı" }, { id: "zeytinyagi", amount: 4, unit: "yemek kaşığı" }, { id: "kekik", amount: 1.5, unit: "tatlı kaşığı" }, { id: "pul_biber", amount: 1, unit: "çay kaşığı" }, { id: "tuz", amount: 1.5, unit: "tatlı kaşığı" }],
+        steps: [
+          "Yoğurt, salça, zeytinyağı, ezilmiş sarımsak, kekik, pul biber ve tuzu geniş kapta çırpın.",
+          "Tavukları ve elma dilim kesilmiş patatesleri sosla iyice harmanlayın.",
+          "Yağlı kağıt serili fırın tepsisine tek sıra halinde yayın.",
+          "Önceden ısıtılmış 200°C fırında 35-40 dakika üzeri nar gibi kızarana kadar pişirin."
+        ]
+      },
+      {
+        keys: ["saksuka", "şakşuka"],
+        name: "Ev Usulü Şakşuka",
+        category: "Mezeler", meal: "aksam", prepTime: 15, cookTime: 25, servings: 4,
+        description: "Küp patlıcan, kabak, patates ve biberin sarımsaklı bol domates sosuyla buluştuğu klasik Türk mezesi.",
+        ingredients: [{ id: "patlican", amount: 2, unit: "adet" }, { id: "patates", amount: 2, unit: "adet" }, { id: "kabak", amount: 1, unit: "adet" }, { id: "yesil_biber", amount: 3, unit: "adet" }, { id: "domates", amount: 3, unit: "adet" }, { id: "sarimsak", amount: 3, unit: "diş" }, { id: "domates_salcasi", amount: 1, unit: "tatlı kaşığı" }, { id: "zeytinyagi", amount: 4, unit: "yemek kaşığı" }, { id: "tuz", amount: 1, unit: "tatlı kaşığı" }],
+        steps: [
+          "Patlıcan, kabak ve patatesi küp doğrayıp hafif yağda fırında veya tavada kızartın.",
+          "Sosu için zeytinyağında doğranmış biber ve sarımsağı çevirin; salça ve rendelenmiş domatesi ekleyip 8-10 dakika pişirin.",
+          "Kızarmış sebzeleri servis tabağına alıp sıcak domates sosunu üzerine dökün.",
+          "Ilık veya soğuk olarak servis edin."
+        ]
+      },
+      {
+        keys: ["pogaca", "poğaça", "peynirli pogaca"],
+        name: "Yumuşacık Peynirli Poğaça",
+        category: "Börek & Hamur İşi", meal: "both", prepTime: 20, cookTime: 25, servings: 6,
+        description: "Mayalanma derdi olmayan, kıyır kıyır ve yumuşacık kahvaltılık/çay saati ev poğaçası.",
+        ingredients: [{ id: "un", amount: 3.5, unit: "su bardağı" }, { id: "yogurt", amount: 1, unit: "su bardağı" }, { id: "sivi_yag", amount: 0.5, unit: "su bardağı" }, { id: "yumurta", amount: 2, unit: "adet" }, { id: "beyaz_peynir", amount: 150, unit: "g" }, { id: "maydanoz", amount: 0.25, unit: "demet", optional: true }, { id: "vanilin", amount: 1, unit: "paket (kabartma tozu)" }, { id: "tuz", amount: 1, unit: "tatlı kaşığı" }],
+        steps: [
+          "1 yumurtanın sarısını üzeri için ayırıp kalan yumurta, yoğurt, sıvı yağ ve tuzu çırpın.",
+          "Kabartma tozu ve unu azar azar ekleyip ele yapışmayan yumuşak hamur yoğurun.",
+          "Cevizden büyük bezeler alıp içine peynir-maydanoz harcı koyarak kapatın.",
+          "Tepsiye dizip üzerine yumurta sarısı sürün; 180°C fırında 22-25 dakika kızarana kadar pişirin."
+        ]
+      },
+      {
+        keys: ["mozaik pasta", "mozaik"],
+        name: "Klasik Mozaik Pasta",
+        category: "Tatlı", meal: "aksam", prepTime: 15, cookTime: 0, servings: 6,
+        description: "Pişirme gerektirmeyen, kakaolu sütlü soslu ve petibör bisküvili nostaljik anne pastası.",
+        ingredients: [{ id: "sut", amount: 1, unit: "su bardağı" }, { id: "tereyagi", amount: 3, unit: "yemek kaşığı" }, { id: "seker", amount: 0.5, unit: "su bardağı" }, { id: "kakao", amount: 3, unit: "yemek kaşığı" }, { id: "ceviz", amount: 0.5, unit: "su bardağı", optional: true }],
+        extraIngredients: ["Petibör bisküvi (2 paket)"],
+        steps: [
+          "Tereyağını eritip ılıtın. Süt, şeker ve kakao ekleyip şeker eriyene kadar çırpın.",
+          "Bisküvileri derin bir kaba iri parçalar halinde kırın ve ceviz ekleyin.",
+          "Kakaolu sosu bisküvilerin üzerine döküp ezmeden nazikçe karıştırın.",
+          "Streç film yardımıyla üçgen/rulo şekil verip buzlukta 2-3 saat dinlendirdikten sonra dilimleyin."
+        ]
+      },
+      {
+        keys: ["iskender", "ev yapimi iskender", "iskender kebap"],
+        name: "Ev Usulü Tavuk/Et İskender",
+        category: "Ana Yemek", meal: "aksam", prepTime: 15, cookTime: 25, servings: 4,
+        description: "Tereyağlı sıcak domates sosu, yoğurt ve kızarmış ekmek küpleri üzerinde lokanta tadında ev iskenderi.",
+        ingredients: [{ id: "kusbasi_et", amount: 400, unit: "g" }, { id: "domates_salcasi", amount: 1.5, unit: "yemek kaşığı" }, { id: "tereyagi", amount: 3, unit: "yemek kaşığı" }, { id: "yogurt", amount: 1.5, unit: "su bardağı" }, { id: "domates", amount: 2, unit: "adet" }, { id: "yesil_biber", amount: 4, unit: "adet" }, { id: "pul_biber", amount: 1, unit: "çay kaşığı" }, { id: "tuz", amount: 1, unit: "tatlı kaşığı" }],
+        extraIngredients: ["Tırnak pide veya bayat ekmek (2 adet)"],
+        steps: [
+          "Etleri (veya ince doğranmış tavuğu) kızgın tavada suyunu çekene kadar soteleyin.",
+          "Salça, rendelenmiş domates, yarım su bardağı sıcak su ve tuzu ayrı sos tenceresinde 8 dakika pişirin.",
+          "Pideleri küp doğrayıp az tereyağında tavada ısıtın ve servis tabağına yayın.",
+          "Üzerine sıcak domates sosunun yarısını, eti ve kenarına yoğurdu ekleyin. Kızgın pul biberli tereyağı gezdirip servis edin."
+        ]
+      },
+      {
+        keys: ["kumpir", "evde kumpir", "firinda kumpir"],
+        name: "Evde Tereyağlı Kaşarlı Kumpir",
+        category: "Ana Yemek", meal: "aksam", prepTime: 10, cookTime: 55, servings: 2,
+        description: "Fırında yumuşacık pişmiş patatesin tereyağı, kaşar ve sevdiğiniz ev garnitürleriyle buluşması.",
+        ingredients: [{ id: "patates", amount: 2, unit: "adet (büyük)" }, { id: "tereyagi", amount: 2, unit: "yemek kaşığı" }, { id: "kasar_peyniri", amount: 100, unit: "g" }, { id: "zeytin", amount: 3, unit: "yemek kaşığı", optional: true }, { id: "bezelye", amount: 3, unit: "yemek kaşığı", optional: true }, { id: "tuz", amount: 1, unit: "çay kaşığı" }],
+        steps: [
+          "Büyük patatesleri iyice yıkayıp çatalla birkaç yerinden delin; 200°C fırında 50-55 dakika yumuşayana kadar pişirin.",
+          "Sıcakken ortasını boylamasına yarıp içine tereyağı, tuz ve rendelenmiş kaşarı ekleyin.",
+          "Çatal ile içini püre haline getirip peynirin erimesini sağlayın.",
+          "Üzerini zeytin, bezelye veya sevdiğiniz garnitürlerle süsleyerek sıcak servis edin."
+        ]
+      }
+    ];
+
+    function openRequestModal(prefill = "") {
+      const card = document.getElementById("request-recipe-card");
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Tarif İste</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Aradığınız yemeği yazın, otomatik bulup uygulamanıza ekleyelim</p>
+          </div>
+          <button type="button" data-close="request-recipe-modal" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-sm cursor-pointer">✕</button>
+        </div>
+
+        <form id="request-recipe-form" class="space-y-3">
+          <div class="flex gap-2">
+            <input id="req-query" required value="${(prefill || "").replace(/"/g, "&quot;")}" placeholder="Örn: Yaprak sarma, Ispanak, Mozaik pasta..."
+              class="flex-1 px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30" />
+            <button type="submit" id="btn-req-submit"
+              class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer tap shrink-0">
+              Bul &amp; Ekle
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            ${["Yaprak Sarma", "Ispanak", "Fırında Tavuk Patates", "Şakşuka", "Poğaça", "Mozaik Pasta", "Kumpir"].map(s =>
+              `<button type="button" data-req-chip="${s}" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] cursor-pointer">${s}</button>`
+            ).join("")}
+          </div>
+        </form>
+
+        <div id="req-result" class="space-y-3"></div>
+      `;
+
+      const modal = document.getElementById("request-recipe-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => document.getElementById("req-query")?.focus(), 80);
+    }
+
+    function guessIngredientsFromText(text) {
+      const n = trNorm(text);
+      const picked = [];
+      for (const ing of INGREDIENTS) {
+        const key = trNorm(ing.name.split("/")[0].trim());
+        if (key.length >= 4 && n.includes(key)) picked.push(ing.id);
+      }
+      if (!picked.length) ["sogan", "zeytinyagi", "tuz"].forEach(id => picked.push(id));
+      return [...new Set(picked)].slice(0, 8);
+    }
+
+    async function handleRecipeRequest(queryRaw) {
+      const q = (queryRaw || "").trim();
+      const qNorm = trNorm(q);
+      const resBox = document.getElementById("req-result");
+      if (!q) return;
+
+      // 1. Check if already in app (existing + custom)
+      const existing = allRecipes().find(r => trNorm(r.name).includes(qNorm) || qNorm.includes(trNorm(r.name)));
+      if (existing) {
+        resBox.innerHTML = `
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+            <div class="text-xs font-semibold" style="color: var(--success);">Bu tarif uygulamada zaten var!</div>
+            <div class="flex items-center gap-3">
+              <img src="${getImgSrc(existing)}" alt="${existing.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="font-editorial text-base font-bold truncate">${existing.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${(existing.prepTime||0)+(existing.cookTime||0)} dk · ${existing.category}</div>
+              </div>
+              <button type="button" data-open-from-req="${existing.id}" class="px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer tap">Aç</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // 2. Check curated instant bonus database (authentic Turkish recipes ready to add!)
+      const bonus = BONUS_REQUEST_RECIPES.find(b => b.keys.some(k => qNorm.includes(trNorm(k)) || trNorm(k).includes(qNorm)));
+      if (bonus) {
+        const newRec = {
+          id: "custom_" + Date.now(),
+          name: bonus.name,
+          category: bonus.category,
+          meal: bonus.meal,
+          prepTime: bonus.prepTime,
+          cookTime: bonus.cookTime,
+          servings: bonus.servings || state.defaultServings,
+          difficulty: "Ev Tarifi",
+          description: bonus.description,
+          ingredients: bonus.ingredients,
+          extraIngredients: bonus.extraIngredients || [],
+          steps: bonus.steps,
+          tags: ["ekonomik"],
+          pairings: [],
+          isCustom: true
+        };
+        state.customRecipes.unshift(newRec);
+        saveState();
+        renderAll();
+        resBox.innerHTML = `
+          <div class="rounded-2xl border p-4 space-y-3" style="border-color: color-mix(in srgb, var(--success) 40%, transparent); background: color-mix(in srgb, var(--success) 8%, transparent);">
+            <div class="text-xs font-bold" style="color: var(--success);">✓ "${newRec.name}" uygulamanıza eklendi!</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Malzemeler Dolabım ile eşleştirildi ve "Benim Tariflerim" sekmesine kaydedildi.</p>
+            <button type="button" data-open-from-req="${newRec.id}" class="w-full py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer tap">Tarifi Şimdi Aç →</button>
+          </div>`;
+        showToast(`${newRec.name} eklendi!`);
+        return;
+      }
+
+      // 3. Live Turkish Wikipedia summary lookup (CORS-friendly, zero API key!)
+      resBox.innerHTML = `<div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs text-[var(--muted-foreground)]">“${q}” aranıyor...</div>`;
+      let wikiDesc = "";
+      let wikiTitle = q.charAt(0).toLocaleUpperCase("tr-TR") + q.slice(1);
+      let wikiImg = "";
+      try {
+        const sUrl = `https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q + " yemek")}&format=json&origin=*&srlimit=1`;
+        const sData = await fetch(sUrl).then(r => r.json());
+        const hit = sData?.query?.search?.[0]?.title;
+        if (hit) {
+          const sumUrl = `https://tr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit)}`;
+          const sum = await fetch(sumUrl).then(r => r.ok ? r.json() : null);
+          if (sum && sum.extract) {
+            wikiDesc = sum.extract.slice(0, 220) + (sum.extract.length > 220 ? "..." : "");
+            if (sum.thumbnail?.source) wikiImg = sum.thumbnail.source;
+          }
+        }
+      } catch (e) {}
+
+      const guessedIngs = guessIngredientsFromText(q + " " + wikiDesc);
+      const isSweet = /pasta|tatli|kek|kurabiye|helva|sutlac|baklava|kunefe|muhallebi|puding|brownie/.test(qNorm);
+      const isSoup = /corba/.test(qNorm);
+      const isSalad = /salata|meze|ezme/.test(qNorm);
+      const cat = isSweet ? "Tatlı" : isSoup ? "Çorba" : isSalad ? "Salatalar" : "Ana Yemek";
+
+      const waMsg = encodeURIComponent(`Merhaba, "Ne Pişirsem?" uygulamasına şu tarifi ekler misin: ${wikiTitle}`);
+      resBox.innerHTML = `
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+          ${wikiImg ? `<img src="${wikiImg}" alt="${wikiTitle}" class="w-full h-36 rounded-xl object-cover" />` : ""}
+          <div class="space-y-1">
+            <div class="font-editorial text-base font-bold">${wikiTitle}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${wikiDesc || "Bu yemeği kişisel tarif defterinize hemen taslak olarak ekleyebilir veya WhatsApp’tan tam tarif olarak isteyebilirsiniz."}</p>
+          </div>
+          <div class="flex flex-wrap gap-1 text-xs">
+            ${guessedIngs.map(id => `<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">${ingIcon(id)} ${ING_MAP[id]?.name}</span>`).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button type="button" id="btn-add-draft-req"
+              class="py-2.5 px-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer tap">
+              + Uygulamama Ekle
+            </button>
+            <a href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener"
+              class="py-2.5 px-3 rounded-full text-center text-white text-xs font-semibold tap" style="background:#25D366;">
+              WhatsApp’tan İste
+            </a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-add-draft-req").onclick = () => {
+        const draft = {
+          id: "custom_" + Date.now(),
+          name: wikiTitle,
+          category: cat,
+          meal: /kahvalti|omlet|borek|pogaca|krep|menemen/.test(qNorm) ? "kahvalti" : "aksam",
+          prepTime: 15,
+          cookTime: isSalad ? 0 : 25,
+          servings: state.defaultServings,
+          difficulty: "İstek Tarif",
+          description: wikiDesc || "Tarif İste ile eklenen ev tarifi. İstediğiniz zaman detayları düzenleyebilirsiniz.",
+          ingredients: guessedIngs.map(id => ({ id, amount: 1, unit: "ölçü" })),
+          steps: [
+            "Ana malzemeleri yıkayıp hazırlayın.",
+            "Ölçüye göre tencerede veya tavada pişirin.",
+            "Baharatlarını damak tadınıza göre ayarlayıp sıcak servis edin. (Detayları aşağıdaki Kişisel Ev Notum alanına yazabilirsiniz.)"
+          ],
+          customImage: wikiImg || "",
+          tags: [],
+          pairings: [],
+          isCustom: true
+        };
+        state.customRecipes.unshift(draft);
+        saveState();
+        renderAll();
+        closeModal("request-recipe-modal");
+        renderRecipeModal(draft.id, true);
+        showToast(`${draft.name} eklendi!`);
+      };
+    }
+
     function openAddRecipeModal() {
       ui.addSelectedIngs = new Set();
       document.getElementById("add-recipe-card").innerHTML = `
@@ -6245,7 +6557,7 @@ const DINNER_CATEGORIES = [
       el.classList.add("hidden");
       el.classList.remove("flex");
       if (id === "recipe-modal") { ui.activeRecipeId = null; stopTimer(); }
-      const anyOpen = ["recipe-modal", "shopping-drawer", "add-recipe-modal", "cook-mode", "welcome-modal"].some(mid => !document.getElementById(mid).classList.contains("hidden"));
+      const anyOpen = ["recipe-modal", "shopping-drawer", "add-recipe-modal", "request-recipe-modal", "cook-mode", "welcome-modal"].some(mid => !document.getElementById(mid).classList.contains("hidden"));
       if (!anyOpen) document.body.style.overflow = "";
     }
 
@@ -6269,6 +6581,12 @@ const DINNER_CATEGORIES = [
       if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
 
       if (e.target.closest("[data-open-add-recipe]")) { openAddRecipeModal(); return; }
+      if (e.target.closest("[data-open-request-recipe]")) { openRequestModal(ui.search); return; }
+      if (e.target.closest("#btn-empty-request")) { openRequestModal(ui.search); return; }
+      const reqChip = e.target.closest("[data-req-chip]");
+      if (reqChip) { const inp = document.getElementById("req-query"); if (inp) { inp.value = reqChip.dataset.reqChip; handleRecipeRequest(inp.value); } return; }
+      const openFromReq = e.target.closest("[data-open-from-req]");
+      if (openFromReq) { closeModal("request-recipe-modal"); renderRecipeModal(openFromReq.dataset.openFromReq, true); return; }
 
       const crIng = e.target.closest("[data-cr-ing]");
       if (crIng) {
@@ -6402,6 +6720,7 @@ const DINNER_CATEGORIES = [
     });
 
     document.addEventListener("submit", (e) => {
+      if (e.target.id === "request-recipe-form") { e.preventDefault(); handleRecipeRequest(document.getElementById("req-query").value); return; }
       if (e.target.id === "custom-recipe-form") {
         e.preventDefault();
         const name = document.getElementById("cr-name").value.trim();
@@ -6516,7 +6835,7 @@ const DINNER_CATEGORIES = [
         if (e.key === "Escape") closeCookMode();
         return;
       }
-      if (e.key === "Escape") ["recipe-modal", "shopping-drawer", "add-recipe-modal"].forEach(closeModal);
+      if (e.key === "Escape") ["recipe-modal", "shopping-drawer", "add-recipe-modal", "request-recipe-modal"].forEach(closeModal);
     });
 
     // Register Service Worker on http(s)
